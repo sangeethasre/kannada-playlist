@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title> ಕನ್ನಡ ಪ್ಲೇಲಿಸ್ಟ್ 🎶</title>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+  href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap"
+  rel="stylesheet"
+>
+
+
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    html,
+    body {
+
+      width: 100%;
+      height: 100%;
+
+      overflow: hidden;
+
+      background: #090706;
+
+    }
+
+
+    body {
+
+      font-family: "Inter", sans-serif;
+
+      color: white;
+
+    }
+
+
+    button {
+      font-family: inherit;
+    }
+
+
+    /* =====================================================
+       BACKGROUND
+    ===================================================== */
+
+    .scene {
+
+      position: relative;
+
+      width: 100vw;
+      height: 100dvh;
+
+      overflow: hidden;
+
+      background:
+
+        linear-gradient(
+          180deg,
+          rgba(3, 5, 9, 0.05),
+          rgba(5, 5, 5, 0.12) 45%,
+          rgba(4, 3, 2, 0.68)
+        ),
+
+        url("caravan-room.png")
+
+        center center / cover no-repeat;
+
+    }
+
+
+    .scene::before {
+
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 1;
+
+      pointer-events: none;
+
+      background:
+
+        radial-gradient(
+          circle at 50% 42%,
+          transparent 20%,
+          rgba(0, 0, 0, 0.08) 55%,
+          rgba(0, 0, 0, 0.60) 100%
+        );
+
+    }
+
+
+    .scene::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      height: 43%;
+
+      z-index: 1;
+
+      pointer-events: none;
+
+      background:
+
+        linear-gradient(
+          to top,
+          rgba(5, 3, 2, 0.94),
+          rgba(8, 5, 3, 0.45),
+          transparent
+        );
+
+    }
+
+
+    /* =====================================================
+       TOP
+    ===================================================== */
+
+    .top-left {
+
+      position: absolute;
+
+      z-index: 10;
+
+      top: 28px;
+      left: 5%;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 12px;
+
+      color:
+        rgba(255, 255, 255, 0.85);
+
+    }
+
+
+    .top-center {
+
+      position: absolute;
+
+      z-index: 10;
+
+      top: 26px;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 8px 13px;
+
+      border:
+        1px solid
+        rgba(255, 255, 255, 0.14);
+
+      border-radius: 999px;
+
+      background:
+        rgba(5, 5, 5, 0.32);
+
+      backdrop-filter: blur(10px);
+
+      -webkit-backdrop-filter: blur(10px);
+
+      font-size: 10px;
+
+      color:
+        rgba(255, 255, 255, 0.76);
+
+      white-space: nowrap;
+
+    }
+
+
+    .status-dot {
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #d99652;
+
+      box-shadow:
+        0 0 8px
+        rgba(217, 150, 82, 0.9);
+
+    }
+
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .hero {
+
+      position: absolute;
+
+      z-index: 6;
+
+      left: 6%;
+      top: 15%;
+
+      max-width: 390px;
+
+    }
+
+
+    .eyebrow {
+
+      margin-bottom: 12px;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      letter-spacing: 0.18em;
+
+      color:
+        rgba(255, 198, 137, 0.82);
+
+      text-transform: uppercase;
+
+    }
+
+
+    .title {
+  font-family: "Yatra One", serif;
+
+  font-size: clamp(44px, 5.5vw, 78px);
+
+  font-weight: 400;
+
+  line-height: 1.05;
+
+  letter-spacing: 0;
+
+  color: rgba(255, 249, 242, 0.97);
+
+  text-shadow:
+    0 6px 30px rgba(0, 0, 0, 0.45);
+}
+
+
+    .subtitle {
+
+      margin-top: 17px;
+
+      max-width: 300px;
+
+      font-size: 13px;
+
+      line-height: 1.6;
+
+      color:
+        rgba(255, 255, 255, 0.68);
+
+    }
+
+
+    /* =====================================================
+       CARAVAN LABEL
+    ===================================================== */
+
+    .caravan-label {
+
+      position: absolute;
+
+      z-index: 7;
+
+      right: 7%;
+      top: 42%;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      padding: 9px 13px;
+
+      border:
+        1px solid
+        rgba(255, 196, 128, 0.22);
+
+      border-radius: 12px;
+
+      background:
+        rgba(7, 5, 4, 0.38);
+
+      backdrop-filter: blur(12px);
+
+      -webkit-backdrop-filter: blur(12px);
+
+      color:
+        rgba(255, 240, 220, 0.86);
+
+      font-size: 9px;
+
+    }
+
+
+    .caravan-dot {
+
+      width: 6px;
+      height: 6px;
+
+      border-radius: 50%;
+
+      background: #d99652;
+
+      box-shadow:
+        0 0 9px
+        rgba(217, 150, 82, 0.75);
+
+    }
+
+
+    /* =====================================================
+       CAPTION
+    ===================================================== */
+
+    .caption {
+
+      position: absolute;
+
+      z-index: 7;
+
+      left: 50%;
+      bottom: 21%;
+
+      transform: translateX(-50%);
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 11px;
+
+      color:
+        rgba(255, 230, 199, 0.78);
+
+      white-space: nowrap;
+
+      text-shadow:
+        0 3px 15px
+        rgba(0, 0, 0, 0.75);
+
+    }
+
+
+    /* =====================================================
+       PLAYER
+    ===================================================== */
+
+    .player {
+
+      position: absolute;
+
+      z-index: 12;
+
+      left: 50%;
+      bottom: 5%;
+
+      transform: translateX(-50%);
+
+      width:
+        min(850px, 88vw);
+
+      min-height: 90px;
+
+      display: flex;
+
+      align-items: center;
+
+      padding: 12px 15px;
+
+      border:
+        1px solid
+        rgba(255, 193, 128, 0.20);
+
+      border-radius: 24px;
+
+      background:
+
+        linear-gradient(
+          110deg,
+          rgba(19, 13, 9, 0.94),
+          rgba(38, 24, 13, 0.91)
+        );
+
+      box-shadow:
+
+        0 25px 80px
+        rgba(0, 0, 0, 0.58),
+
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.08);
+
+      backdrop-filter: blur(20px);
+
+      -webkit-backdrop-filter: blur(20px);
+
+    }
+
+
+    /* =====================================================
+       ALBUM
+    ===================================================== */
+
+    .cassette {
+
+      position: relative;
+
+      width: 62px;
+      height: 62px;
+
+      flex: 0 0 62px;
+
+      overflow: hidden;
+
+      border:
+        1px solid
+        rgba(255, 194, 128, 0.22);
+
+      border-radius: 13px;
+
+      background: #18110b;
+
+      box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.45);
+
+    }
+
+
+    .cassette-cover {
+
+      position: absolute;
+
+      inset: 0;
+
+    }
+
+
+    .cassette-cover img {
+
+      width: 100%;
+      height: 100%;
+
+      display: block;
+
+      object-fit: cover;
+
+    }
+
+
+    .cassette-shine {
+
+      position: absolute;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      background:
+
+        linear-gradient(
+          135deg,
+          rgba(255,255,255,0.14),
+          transparent 42%
+        );
+
+    }
+
+
+    /* =====================================================
+       SONG INFO
+    ===================================================== */
+
+    .song-info {
+
+      width: 310px;
+
+      margin-left: 15px;
+
+      min-width: 0;
+
+    }
+
+
+    .song-title {
+
+      font-size: 14px;
+
+      font-weight: 600;
+
+      color:
+        rgba(255, 249, 241, 0.96);
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+    }
+
+
+    .artist {
+
+      margin-top: 4px;
+
+      font-size: 11px;
+
+      color: #d99a5b;
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+    }
+
+
+    /* =====================================================
+       PROGRESS
+    ===================================================== */
+
+    .progress-row {
+
+      margin-top: 10px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+    }
+
+
+    .time {
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 8px;
+
+      color:
+        rgba(255, 255, 255, 0.48);
+
+      white-space: nowrap;
+
+    }
+
+
+    .progress {
+
+      position: relative;
+
+      width: 100%;
+
+      height: 3px;
+
+      overflow: hidden;
+
+      cursor: pointer;
+
+      border-radius: 5px;
+
+      background:
+        rgba(255, 255, 255, 0.16);
+
+    }
+
+
+    .progress-fill {
+
+      width: 0%;
+
+      height: 100%;
+
+      border-radius: inherit;
+
+      background:
+
+        linear-gradient(
+          90deg,
+          #a95d27,
+          #e5ad6b
+        );
+
+    }
+
+
+    /* =====================================================
+       CONTROLS
+    ===================================================== */
+
+    .controls {
+
+      margin-left: auto;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding-left: 20px;
+
+    }
+
+
+    .control {
+
+      width: 35px;
+      height: 35px;
+
+      border: 0;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,0.035);
+
+      color:
+        rgba(255, 247, 237, 0.78);
+
+      display: grid;
+
+      place-items: center;
+
+      cursor: pointer;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+
+    }
+
+
+    .control:hover {
+
+      transform: scale(1.08);
+
+      background:
+        rgba(255,255,255,0.08);
+
+      color: white;
+
+    }
+
+
+    .control.active {
+
+      background:
+        rgba(217,150,82,0.18);
+
+      color:
+        #e5ad6b;
+
+      box-shadow:
+        inset 0 0 0 1px
+        rgba(217,150,82,0.12);
+
+    }
+
+
+    /* =====================================================
+       PROPER SHUFFLE SVG
+    ===================================================== */
+
+    .shuffle-svg {
+
+      width: 18px;
+      height: 18px;
+
+      display: block;
+
+      color: currentColor;
+
+    }
+
+
+    .control.active .shuffle-svg {
+
+      color:
+        #e5ad6b;
+
+    }
+
+
+    /* =====================================================
+       PREVIOUS / NEXT
+    ===================================================== */
+
+    .icon-prev,
+    .icon-next {
+
+      position: relative;
+
+      width: 16px;
+      height: 16px;
+
+    }
+
+
+    .icon-prev::before {
+
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      top: 3px;
+
+      width: 2px;
+      height: 10px;
+
+      background: currentColor;
+
+      border-radius: 2px;
+
+    }
+
+
+    .icon-prev::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 3px;
+      top: 2px;
+
+      width: 0;
+      height: 0;
+
+      border-top:
+        6px solid transparent;
+
+      border-bottom:
+        6px solid transparent;
+
+      border-right:
+        9px solid currentColor;
+
+    }
+
+
+    .icon-next::before {
+
+      content: "";
+
+      position: absolute;
+
+      right: 0;
+      top: 3px;
+
+      width: 2px;
+      height: 10px;
+
+      background: currentColor;
+
+      border-radius: 2px;
+
+    }
+
+
+    .icon-next::after {
+
+      content: "";
+
+      position: absolute;
+
+      right: 3px;
+      top: 2px;
+
+      width: 0;
+      height: 0;
+
+      border-top:
+        6px solid transparent;
+
+      border-bottom:
+        6px solid transparent;
+
+      border-left:
+        9px solid currentColor;
+
+    }
+
+
+    /* =====================================================
+       PLAY
+    ===================================================== */
+
+    .play {
+
+      width: 50px;
+      height: 50px;
+
+      background:
+        #e2a25d;
+
+      color:
+        #130c07;
+
+      box-shadow:
+        0 8px 25px
+        rgba(203,128,55,0.30);
+
+    }
+
+
+    .play:hover {
+
+      background:
+        #f0b674;
+
+      color:
+        #130c07;
+
+      transform: scale(1.06);
+
+    }
+
+
+    .icon-play {
+
+      width: 0;
+      height: 0;
+
+      margin-left: 3px;
+
+      border-top:
+        8px solid transparent;
+
+      border-bottom:
+        8px solid transparent;
+
+      border-left:
+        12px solid currentColor;
+
+    }
+
+
+    .icon-pause {
+
+      display: flex;
+
+      gap: 4px;
+
+    }
+
+
+    .icon-pause::before,
+    .icon-pause::after {
+
+      content: "";
+
+      width: 4px;
+      height: 15px;
+
+      border-radius: 2px;
+
+      background: currentColor;
+
+    }
+
+
+    /* =====================================================
+       PLAYLIST ICON
+    ===================================================== */
+
+    .icon-list {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 3px;
+
+    }
+
+
+    .icon-list span {
+
+      display: block;
+
+      width: 15px;
+      height: 2px;
+
+      border-radius: 3px;
+
+      background: currentColor;
+
+    }
+
+
+    /* =====================================================
+       PLAYLIST PANEL
+    ===================================================== */
+
+    .playlist-panel {
+
+      position: absolute;
+
+      z-index: 30;
+
+      left: 50%;
+      top: 50%;
+
+      transform:
+        translate(-50%, -50%)
+        scale(0.96);
+
+      width:
+        min(700px, 90vw);
+
+      height:
+        min(560px, 75vh);
+
+      padding: 15px;
+
+      border:
+        1px solid
+        rgba(255,194,126,0.20);
+
+      border-radius: 22px;
+
+      background:
+        rgba(12,8,5,0.92);
+
+      backdrop-filter: blur(25px);
+
+      -webkit-backdrop-filter: blur(25px);
+
+      box-shadow:
+        0 30px 90px
+        rgba(0,0,0,0.70);
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+
+    }
+
+
+    .playlist-panel.open {
+
+      opacity: 1;
+
+      pointer-events: auto;
+
+      transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    }
+
+
+    .playlist-header {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding:
+        5px 6px 13px;
+
+    }
+
+
+    .playlist-heading {
+
+      font-size: 14px;
+
+      font-weight: 600;
+
+      color:
+        #f5dfc4;
+
+    }
+
+
+    .close-playlist {
+
+      width: 32px;
+      height: 32px;
+
+      border: 0;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,0.08);
+
+      color: white;
+
+      cursor: pointer;
+
+      font-size: 18px;
+
+    }
+
+
+    .playlist-frame {
+
+      width: 100%;
+
+      height:
+        calc(100% - 48px);
+
+      overflow-y: auto;
+
+      padding: 5px;
+
+    }
+
+
+    .local-song {
+
+      width: 100%;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      padding: 9px;
+
+      margin-bottom: 6px;
+
+      border: 0;
+
+      border-radius: 12px;
+
+      background:
+        rgba(255,255,255,0.045);
+
+      color: white;
+
+      text-align: left;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+    }
+
+
+    .local-song:hover {
+
+      background:
+        rgba(255,190,120,0.10);
+
+      transform:
+        translateX(3px);
+
+    }
+
+
+    .playlist-cover {
+
+      width: 44px;
+      height: 44px;
+
+      flex: 0 0 44px;
+
+      overflow: hidden;
+
+      border-radius: 8px;
+
+    }
+
+
+    .playlist-cover img {
+
+      width: 100%;
+      height: 100%;
+
+      display: block;
+
+      object-fit: cover;
+
+    }
+
+
+    .local-song-number {
+
+      width: 20px;
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size: 10px;
+
+      text-align: center;
+
+      color:
+        rgba(255,255,255,0.35);
+
+    }
+
+
+    .local-song-info {
+
+      flex: 1;
+
+      min-width: 0;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 4px;
+
+    }
+
+
+    .local-song-info strong {
+
+      font-size: 12px;
+
+      font-weight: 500;
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+
+    }
+
+
+    .local-song-info small {
+
+      font-size: 10px;
+
+      color:
+        rgba(255,255,255,0.45);
+
+    }
+
+
+    .local-song-play {
+
+      width: 28px;
+      height: 28px;
+
+      display: grid;
+
+      place-items: center;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,180,100,0.08);
+
+      color:
+        #dfa061;
+
+      font-size: 9px;
+
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 650px) {
+
+
+      .top-left {
+
+        top: 18px;
+        left: 18px;
+
+        font-size: 10px;
+
+      }
+
+
+      .top-center {
+
+        top: 17px;
+
+        font-size: 8px;
+
+        padding: 7px 10px;
+
+      }
+
+
+      .hero {
+
+        top: 13%;
+        left: 20px;
+
+        max-width: 230px;
+
+      }
+
+
+      .eyebrow {
+
+        font-size: 8px;
+
+        margin-bottom: 9px;
+
+      }
+
+
+      .title {
+
+        font-size:
+          clamp(38px, 11vw, 55px);
+
+      }
+
+
+      .subtitle {
+
+        margin-top: 10px;
+
+        font-size: 10px;
+
+      }
+
+
+      .caravan-label {
+
+        right: 18px;
+        top: 46%;
+
+        font-size: 8px;
+
+        padding: 7px 10px;
+
+      }
+
+
+      .caption {
+
+        bottom: 26%;
+
+        width: 80%;
+
+        white-space: normal;
+
+        text-align: center;
+
+        font-size: 9px;
+
+      }
+
+
+      .player {
+
+        left: 50%;
+        bottom: 12px;
+
+        width:
+          calc(100vw - 24px);
+
+        min-height: auto;
+
+        padding: 10px;
+
+        border-radius: 20px;
+
+        flex-wrap: wrap;
+
+      }
+
+
+      .cassette {
+
+        width: 54px;
+        height: 54px;
+
+        flex: 0 0 54px;
+
+      }
+
+
+      .song-info {
+
+        width:
+          calc(100% - 68px);
+
+        margin-left: 10px;
+
+      }
+
+
+      .song-title {
+
+        font-size: 11px;
+
+      }
+
+
+      .artist {
+
+        font-size: 9px;
+
+      }
+
+
+      .progress-row {
+
+        margin-top: 7px;
+
+      }
+
+
+      .controls {
+
+        width: 100%;
+
+        justify-content: center;
+
+        padding: 8px 0 0;
+
+        gap: 7px;
+
+      }
+
+
+      .control {
+
+        width: 30px;
+        height: 30px;
+
+      }
+
+
+      .play {
+
+        width: 44px;
+        height: 44px;
+
+      }
+
+
+      .playlist-panel {
+
+        width: 92vw;
+
+        height: 72vh;
+
+        border-radius: 18px;
+
+      }
+
+    }
+
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <main class="scene">
+
+
+    <!-- TOP TIME -->
+
+    <div
+      class="top-left"
+      id="indiaTime"
+    >
+      9:52 PM
+    </div>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <div class="eyebrow">
+        KANNADA PLAYLIST 
+      </div>
+
+
+      <h1 class="title">
+        song<br>
+        geethegalu🎶
+      </h1>
+
+
+     
+
+    </section>
+
+
+    <!-- CAPTION -->
+
+    <div
+      class="caption"
+      id="caption"
+    >
+      ಮಳೆ, ಹಾಡು, ರಾತ್ರಿ... ಅಷ್ಟೇ.
+    </div>
+
+
+    <!-- PLAYER -->
+
+    <section
+      class="player"
+      id="player"
+    >
+
+
+      <div class="cassette">
+
+        <div class="cassette-cover">
+
+          <img
+            id="albumImage"
+            src="covers/munjane-manjalli.jpg"
+            alt="Song artwork"
+          >
+
+          <div class="cassette-shine"></div>
+
+        </div>
+
+      </div>
+
+
+      <div class="song-info">
+
+        <div
+          class="song-title"
+          id="songTitle"
+        >
+          Munjane Manjalli
+        </div>
+
+
+        <div
+          class="artist"
+          id="artistName"
+        >
+          Raghu Dixit
+        </div>
+
+
+        <div class="progress-row">
+
+          <span
+            class="time"
+            id="currentTime"
+          >
+            0:00
+          </span>
+
+
+          <div
+            class="progress"
+            id="progress"
+          >
+
+            <div
+              class="progress-fill"
+              id="progressFill"
+            ></div>
+
+          </div>
+
+
+          <span
+            class="time"
+            id="duration"
+          >
+            --:--
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- CONTROLS -->
+
+      <div class="controls">
+
+
+        <!-- SHUFFLE -->
+
+        <button
+          class="control"
+          id="shuffleButton"
+          type="button"
+          aria-label="Shuffle"
+          title="Shuffle"
+        >
+
+          <svg
+            class="shuffle-svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+
+            <path
+              d="M3 7H5.5C8.5 7 10 10 12 12C14 14 15.5 17 18.5 17H21"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M18 14L21 17L18 20"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M3 17H5.5C8.5 17 10 14 12 12C14 10 15.5 7 18.5 7H21"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <path
+              d="M18 4L21 7L18 10"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+          </svg>
+
+        </button>
+
+
+        <!-- PREVIOUS -->
+
+        <button
+          class="control"
+          id="previousButton"
+          type="button"
+          aria-label="Previous"
+          title="Previous"
+        >
+
+          <span class="icon-prev"></span>
+
+        </button>
+
+
+        <!-- PLAY -->
+
+        <button
+          class="control play"
+          id="playButton"
+          type="button"
+          aria-label="Play"
+          title="Play"
+        >
+
+          <span
+            class="icon-play"
+            id="playIcon"
+          ></span>
+
+        </button>
+
+
+        <!-- NEXT -->
+
+        <button
+          class="control"
+          id="nextButton"
+          type="button"
+          aria-label="Next"
+          title="Next"
+        >
+
+          <span class="icon-next"></span>
+
+        </button>
+
+
+        <!-- PLAYLIST -->
+
+        <button
+          class="control"
+          id="playlistButton"
+          type="button"
+          aria-label="Playlist"
+          title="Playlist"
+        >
+
+          <span class="icon-list">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+          </span>
+
+        </button>
+
+
+      </div>
+
+
+    </section>
+
+
+    <!-- PLAYLIST PANEL -->
+
+    <section
+      class="playlist-panel"
+      id="playlistPanel"
+    >
+
+      <div class="playlist-header">
+
+        <div class="playlist-heading">
+          🎵 Rainy Night Playlist
+        </div>
+
+
+        <button
+          class="close-playlist"
+          id="closePlaylist"
+          type="button"
+          aria-label="Close playlist"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <div class="playlist-frame"></div>
+
+    </section>
+
+
+  </main>
+
+
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
