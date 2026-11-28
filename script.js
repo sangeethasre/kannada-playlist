@@ -39,13 +39,6 @@ const songs = [
     "duration": 310.18
   },
   {
-    "title": "Aaha Entha Aa Kshana",
-    "artist": "R.P. Patnaik, K. S. Chithra",
-    "file": "songs/Aaha Entha Aa Kshana (PenduJatt.dev).mp3",
-    "cover": "Covers/embedded-aaha-entha-aa-kshana.jpg",
-    "duration": 270.6
-  },
-  {
     "title": "Avalu",
     "artist": "Rajesh, Gurukiran",
     "file": "songs/Avalu (PenduJatt.dev).mp3",
