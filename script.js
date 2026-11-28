@@ -721,6 +721,157 @@ if (mobileVideoQuery.addEventListener) {
   mobileVideoQuery.addListener(updateBackgroundScene);
 }
 
+const listenerStatus = document.getElementById("listenerStatus");
+const listenerCountElement = document.getElementById("listenerCount");
+let listenerSocket = null;
+let listenerReconnectTimer = null;
+let listenerPingTimer = null;
+let listenerReconnectDelay = 1000;
+let listenerLastPongAt = 0;
+let listenerPageIsLeaving = false;
+let listenerIsActive = false;
+
+function renderListenerCount(state, count) {
+  listenerStatus.dataset.state = state;
+  listenerCountElement.textContent = state === "live" && Number.isSafeInteger(count)
+    ? count.toLocaleString("en-IN")
+    : "—";
+
+  listenerStatus.setAttribute(
+    "aria-label",
+    state === "live"
+      ? `${count} ${count === 1 ? "person is" : "people are"} listening`
+      : state === "connecting"
+        ? "Connecting to live listener count"
+        : "Live listener count unavailable"
+  );
+}
+
+function sendListenerActivity(active) {
+  listenerIsActive = Boolean(active && !audio.paused);
+
+  if (listenerSocket && listenerSocket.readyState === WebSocket.OPEN) {
+    listenerSocket.send(JSON.stringify({
+      type: "activity",
+      active: listenerIsActive
+    }));
+  }
+}
+
+function scheduleListenerReconnect() {
+  if (listenerPageIsLeaving || listenerReconnectTimer !== null) return;
+
+  const delay = listenerReconnectDelay;
+  listenerReconnectDelay = Math.min(listenerReconnectDelay * 2, 30000);
+  listenerReconnectTimer = window.setTimeout(function () {
+    listenerReconnectTimer = null;
+    connectListenerCounter();
+  }, delay);
+}
+
+function connectListenerCounter() {
+  if (listenerPageIsLeaving) return;
+  if (!window.WebSocket || !window.location.host) {
+    renderListenerCount("offline", null);
+    return;
+  }
+
+  if (listenerSocket && listenerSocket.readyState < WebSocket.CLOSING) return;
+
+  renderListenerCount("connecting", null);
+
+  const endpoint = new URL("/api/listeners", window.location.href);
+  endpoint.protocol = endpoint.protocol === "https:" ? "wss:" : "ws:";
+  const socket = new WebSocket(endpoint.toString());
+  listenerSocket = socket;
+
+  socket.addEventListener("open", function () {
+    listenerReconnectDelay = 1000;
+    listenerLastPongAt = Date.now();
+    sendListenerActivity(listenerIsActive && !audio.paused);
+
+    listenerPingTimer = window.setInterval(function () {
+      if (socket.readyState !== WebSocket.OPEN) return;
+      if (Date.now() - listenerLastPongAt > 50000) {
+        socket.close(4000, "Listener counter heartbeat timed out");
+        return;
+      }
+      socket.send("ping");
+    }, 20000);
+  });
+
+  socket.addEventListener("message", function (event) {
+    if (event.data === "pong") {
+      listenerLastPongAt = Date.now();
+      return;
+    }
+
+    try {
+      const message = JSON.parse(event.data);
+      if (message.type === "count" && Number.isSafeInteger(message.count)) {
+        listenerLastPongAt = Date.now();
+        renderListenerCount("live", message.count);
+      }
+    } catch (error) {
+      console.warn("Ignored an unreadable listener-counter message.", error);
+    }
+  });
+
+  socket.addEventListener("close", function () {
+    if (listenerPingTimer !== null) {
+      window.clearInterval(listenerPingTimer);
+      listenerPingTimer = null;
+    }
+
+    if (listenerSocket === socket) {
+      listenerSocket = null;
+      renderListenerCount("offline", null);
+      scheduleListenerReconnect();
+    }
+  });
+
+  socket.addEventListener("error", function () {
+    socket.close();
+  });
+}
+
+audio.addEventListener("play", function () {
+  sendListenerActivity(true);
+});
+
+audio.addEventListener("pause", function () {
+  sendListenerActivity(false);
+});
+
+audio.addEventListener("error", function () {
+  sendListenerActivity(false);
+});
+
+window.addEventListener("pagehide", function () {
+  listenerPageIsLeaving = true;
+
+  if (listenerReconnectTimer !== null) {
+    window.clearTimeout(listenerReconnectTimer);
+    listenerReconnectTimer = null;
+  }
+  if (listenerPingTimer !== null) {
+    window.clearInterval(listenerPingTimer);
+    listenerPingTimer = null;
+  }
+  if (listenerSocket && listenerSocket.readyState < WebSocket.CLOSING) {
+    listenerSocket.close(1000, "Page closed");
+  }
+});
+
+window.addEventListener("pageshow", function () {
+  if (!listenerPageIsLeaving) return;
+  listenerPageIsLeaving = false;
+  connectListenerCounter();
+});
+
+connectListenerCounter();
+
+
 loadSong(0);
 createPlaylist();
 updatePlaylistDuration();

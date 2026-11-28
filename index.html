@@ -200,6 +200,80 @@
     }
 
 
+    .listener-status {
+
+      position: absolute;
+      z-index: 10;
+      top: 28px;
+      left: 5%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "DM Mono", monospace;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+
+    }
+
+
+    .listener-dot {
+
+      position: relative;
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: #d99652;
+      box-shadow: 0 0 8px rgba(217, 150, 82, 0.75);
+
+    }
+
+
+    .listener-status[data-state="live"] .listener-dot {
+
+      background: #4bd987;
+      box-shadow: 0 0 8px rgba(75, 217, 135, 0.85);
+
+    }
+
+
+    .listener-status[data-state="offline"] .listener-dot {
+
+      background: rgba(255, 255, 255, 0.42);
+      box-shadow: none;
+
+    }
+
+
+    .listener-status[data-state="live"] .listener-dot::after {
+
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 1px solid rgba(75, 217, 135, 0.65);
+      border-radius: 50%;
+      animation: listener-pulse 1.8s ease-out infinite;
+
+    }
+
+
+    @keyframes listener-pulse {
+
+      from { transform: scale(0.55); opacity: 0.9; }
+      to { transform: scale(1.65); opacity: 0; }
+
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .listener-dot::after { animation: none; }
+
+    }
+
+
     .top-center {
 
       position: absolute;
@@ -1265,6 +1339,16 @@
       }
 
 
+      .listener-status {
+
+        top: 18px;
+        left: 18px;
+        gap: 6px;
+        font-size: 10px;
+
+      }
+
+
       .top-center {
 
         top: 17px;
@@ -1460,6 +1544,20 @@
       id="indiaTime"
     >
       9:52 PM
+    </div>
+
+
+    <div
+      class="listener-status"
+      id="listenerStatus"
+      data-state="connecting"
+      role="status"
+      aria-live="polite"
+      aria-label="Connecting to live listener count"
+    >
+      <span class="listener-dot" aria-hidden="true"></span>
+      <span id="listenerCount">—</span>
+      <span>listening</span>
     </div>
 
 

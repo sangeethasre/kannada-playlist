@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kannada-listener-counter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-28",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LISTENER_COUNTER",
+        "class_name": "ListenerCounter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ListenerCounter"]
+    }
+  ]
+}
