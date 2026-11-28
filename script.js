@@ -552,7 +552,7 @@ progress.addEventListener("click", function (event) {
 
 
 /* =========================================================
-   INDIA TIME AND ROTATING CAPTIONS
+   INDIA TIME
 ========================================================= */
 
 function updateIndiaTime() {
@@ -566,34 +566,8 @@ function updateIndiaTime() {
   indiaTime.textContent = time.toUpperCase();
 }
 
-const captions = [
-  "ಮಳೆ, ಹಾಡು, ರಾತ್ರಿ... ಅಷ್ಟೇ.",
-  "ಮಳೆಯ ಜೊತೆ ಒಂದು ಹಾಡು ಕೇಳೋಣ ☔",
-  "ಇವತ್ತು ಹೊರಗೆ ಹೋಗೋ mood ಇಲ್ಲ.",
-  "ಒಂದು ಹಾಡು ಮುಗಿಯಲಿ... ಆಮೇಲೆ ನೋಡೋಣ.",
-  "Rain outside. Music inside.",
-  "ಕಿಟಕಿ, ಮಳೆ, ಹಾಡು — perfect.",
-  "ಇನ್ನೊಂದು ಹಾಡು... ಪಕ್ಕಾ ಕೊನೆಯದು.",
-  "ಮಳೆ ಬರ್ತಿದೆ. Playlist ಕೂಡ ready.",
-  "ಕೆಲವು ರಾತ್ರಿಗಳು ಹಾಡುಗಳಿಗಾಗಿಯೇ.",
-  "Lights low. Volume up."
-];
-
-let captionIndex = 0;
-const caption = document.getElementById("caption");
-
-function changeCaption() {
-  caption.style.opacity = "0";
-  setTimeout(function () {
-    captionIndex = (captionIndex + 1) % captions.length;
-    caption.textContent = captions[captionIndex];
-    caption.style.opacity = "0.78";
-  }, 350);
-}
-
 updateIndiaTime();
 setInterval(updateIndiaTime, 30000);
-setInterval(changeCaption, 6000);
 
 
 /* =========================================================
