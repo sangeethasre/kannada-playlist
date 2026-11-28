@@ -1,0 +1,759 @@
+/* =========================================================
+   SONG LIST
+========================================================= */
+
+const songs = [
+  {
+    "title": "Munjaane Manjalli",
+    "artist": "Raghu Dixit",
+    "file": "songs/Munjaane Manjalli (PenduJatt.dev).mp3",
+    "cover": "Covers/munjane-manjalli.jpg",
+    "duration": 340.32
+  },
+  {
+    "title": "Anthu Inthu",
+    "artist": "Udit Narayan, K. S. Chitra",
+    "file": "songs/Anthu Inthu (PenduJatt.dev).mp3",
+    "cover": "Covers/anthu-inthu.jpg",
+    "duration": 291.6
+  },
+  {
+    "title": "Baa Nodu Gelathi",
+    "artist": "Sonu Nigam",
+    "file": "songs/Baa-Nodu-Gelathi.mp3",
+    "cover": "Covers/baa-nodu-gelathi.jpg",
+    "duration": 242.28
+  },
+  {
+    "title": "Male Baruvahagide",
+    "artist": "Shreya Ghoshal",
+    "file": "songs/Male Baruvahagide (PenduJatt.dev).mp3",
+    "cover": "Covers/male-baruvaga-haagide.jpg",
+    "duration": 283.43
+  },
+  {
+    "title": "Moggina Manasali",
+    "artist": "Shreya Ghoshal",
+    "file": "songs/Moggina Manasali (PenduJatt.dev).mp3",
+    "cover": "Covers/moggina-manasali.jpg",
+    "duration": 310.18
+  },
+  {
+    "title": "Aaha Entha Aa Kshana",
+    "artist": "R.P. Patnaik, K. S. Chithra",
+    "file": "songs/Aaha Entha Aa Kshana (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-aaha-entha-aa-kshana.jpg",
+    "duration": 270.6
+  },
+  {
+    "title": "Avalu",
+    "artist": "Rajesh, Gurukiran",
+    "file": "songs/Avalu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-avalu.jpg",
+    "duration": 251.66
+  },
+  {
+    "title": "Baare Baare Kalyana",
+    "artist": "Udit Narayan, K. S. Chithra",
+    "file": "songs/Baare Baare Kalyana (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-baare-baare-kalyana.jpg",
+    "duration": 211.38
+  },
+  {
+    "title": "Bachiko Nannalli",
+    "artist": "R.P. Patnaik, Shreya Ghoshal",
+    "file": "songs/Bachiko Nannalli (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-bachiko-nannalli.jpg",
+    "duration": 253.99
+  },
+  {
+    "title": "Baninda Baa Chandira",
+    "artist": "Sonu Nigam, Gurukiran",
+    "file": "songs/Baninda Baa Chandira (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-baninda-baa-chandira.jpg",
+    "duration": 245.32
+  },
+  {
+    "title": "Dinavella Hasivilla",
+    "artist": "Srinivas, K. S. Chithra, Gurukiran",
+    "file": "songs/Dinavella Hasivilla (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-dinavella-hasivilla.jpg",
+    "duration": 306.02
+  },
+  {
+    "title": "E Preethi",
+    "artist": "Rajesh, Gurukiran",
+    "file": "songs/E Preethi (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-e-preethi.jpg",
+    "duration": 280.01
+  },
+  {
+    "title": "Ede Chippinalli",
+    "artist": "Rajesh, K. S. Chithra, Hamsalekha",
+    "file": "songs/Ede Chippinalli (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ede-chippinalli.jpg",
+    "duration": 349.41
+  },
+  {
+    "title": "Ee Nanna Kannaane",
+    "artist": "Udit Narayan, Mahalakshmi, Gurukiran",
+    "file": "songs/Ee Nanna Kannaane (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ee-nanna-kannaane.jpg",
+    "duration": 311.72
+  },
+  {
+    "title": "Ee Touchali",
+    "artist": "Lakshmi, Gurukiran",
+    "file": "songs/Ee Touchali (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ee-touchali.jpg",
+    "duration": 248.22
+  },
+  {
+    "title": "El Elinda",
+    "artist": "Gurukiran, Anuradha Paudwal",
+    "file": "songs/El Elinda (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-el-elinda.jpg",
+    "duration": 285.05
+  },
+  {
+    "title": "Ellinda Aarambavo",
+    "artist": "Udit Narayan, K. S. Chithra",
+    "file": "songs/Ellinda Aarambavo (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ellinda-aarambavo.jpg",
+    "duration": 293.04
+  },
+  {
+    "title": "Hamsave Hamsave-Sonu Nigam",
+    "artist": "Sonu Nigam, K. S. Chithra",
+    "file": "songs/Hamsave Hamsave-Sonu Nigam (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-hamsave-hamsave-sonu-nigam.jpg",
+    "duration": 281.6
+  },
+  {
+    "title": "Hrudayada Olage Hruda",
+    "artist": "S.P. Balasubrahmanyam, Kavitha Krishnamurthy, Gurukiran",
+    "file": "songs/Hrudayada Olage Hruda (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-hrudayada-olage-hruda.jpg",
+    "duration": 271.05
+  },
+  {
+    "title": "Jinu Jinugo",
+    "artist": "S.P. Balasubrahmanyam, K. S. Chithra, Gurukiran",
+    "file": "songs/Jinu Jinugo (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-jinu-jinugo.jpg",
+    "duration": 267.02
+  },
+  {
+    "title": "Kaalavannu Tadeyoru",
+    "artist": "Hariharan, Gurukiran",
+    "file": "songs/Kaalavannu Tadeyoru (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-kaalavannu-tadeyoru.jpg",
+    "duration": 306.52
+  },
+  {
+    "title": "Kadalu Datibanda",
+    "artist": "Udit Narayan, Gurukiran",
+    "file": "songs/Kadalu Datibanda (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-kadalu-datibanda.jpg",
+    "duration": 270.94
+  },
+  {
+    "title": "Manase Manase",
+    "artist": "Rajesh Krishnan, K. S. Chithra",
+    "file": "songs/Manase Manase (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-manase-manase.jpg",
+    "duration": 375.98
+  },
+  {
+    "title": "Meghakke Megha",
+    "artist": "Hariharan, K. S. Chithra",
+    "file": "songs/Meghakke Megha (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-meghakke-megha.jpg",
+    "duration": 357.46
+  },
+  {
+    "title": "Missamma Kissamma",
+    "artist": "Ramana Gogula, Nanditha",
+    "file": "songs/Missamma Kissamma (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-missamma-kissamma.jpg",
+    "duration": 275.07
+  },
+  {
+    "title": "Moda Modalu",
+    "artist": "Kaviraj, Rajesh Krishnan, Nanditha",
+    "file": "songs/Moda Modalu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-moda-modalu.jpg",
+    "duration": 326.95
+  },
+  {
+    "title": "Monalisa",
+    "artist": "Sonu Nigam, Vasundhara Das, Valeesha-Sandeep",
+    "file": "songs/Monalisa (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-monalisa.jpg",
+    "duration": 272.01
+  },
+  {
+    "title": "Mysore Mallige",
+    "artist": "Rajesh Krishnan, K. S. Chithra, K. Kalyan",
+    "file": "songs/Mysore Mallige (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-mysore-mallige.jpg",
+    "duration": 242.13
+  },
+  {
+    "title": "Naanu Hotthare Edhbittu",
+    "artist": "Raju Ananthaswamy, Aradhana, Gurukiran",
+    "file": "songs/Naanu Hotthare Edhbittu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-naanu-hotthare-edhbittu.jpg",
+    "duration": 242.81
+  },
+  {
+    "title": "Nannali Naanilla",
+    "artist": "Udit Narayan, Shamitha, Gurukiran",
+    "file": "songs/Nannali Naanilla (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nannali-naanilla.jpg",
+    "duration": 253.02
+  },
+  {
+    "title": "Nannolave",
+    "artist": "Rajesh Krishnan, K. S. Chithra",
+    "file": "songs/Nannolave (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nannolave.jpg",
+    "duration": 333.66
+  },
+  {
+    "title": "Nee Amrithadhare",
+    "artist": "Nagathihalli Chandrashekhar, Harish Raghavendra, Supriya Lohith",
+    "file": "songs/Nee Amrithadhare (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nee-amrithadhare.jpg",
+    "duration": 285.78
+  },
+  {
+    "title": "Neene Nanna Dreamalli",
+    "artist": "Vidya",
+    "file": "songs/Neene Nanna Dreamalli (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-neene-nanna-dreamalli.jpg",
+    "duration": 282.67
+  },
+  {
+    "title": "Neene Neene",
+    "artist": "R.P. Patnaik, Kunal Ganjawala",
+    "file": "songs/Neene Neene (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-neene-neene.jpg",
+    "duration": 293.83
+  },
+  {
+    "title": "Nijana Nijana",
+    "artist": "Rajesh, Venkat Narayan",
+    "file": "songs/Nijana Nijana (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nijana-nijana.jpg",
+    "duration": 364.02
+  },
+  {
+    "title": "O Aajare",
+    "artist": "Udit Narayan, Mahalakshmi",
+    "file": "songs/O Aajare (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-o-aajare.jpg",
+    "duration": 272.72
+  },
+  {
+    "title": "O Sona",
+    "artist": "Hariharan, Kichcha Sudeepa",
+    "file": "songs/O Sona (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-o-sona.jpg",
+    "duration": 352.13
+  },
+  {
+    "title": "Oora Kannu",
+    "artist": "Raju Ananthaswamy, Sonu Kakkar",
+    "file": "songs/Oora Kannu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-oora-kannu.jpg",
+    "duration": 296.96
+  },
+  {
+    "title": "Preethi Neenillade",
+    "artist": "Sonu Nigam, K. S. Chithra",
+    "file": "songs/Preethi Neenillade (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-preethi-neenillade.jpg",
+    "duration": 336.33
+  },
+  {
+    "title": "Preethi Yeke",
+    "artist": "R.P. Patnaik",
+    "file": "songs/Preethi Yeke (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-preethi-yeke.jpg",
+    "duration": 319.71
+  },
+  {
+    "title": "Preethiye Ninna",
+    "artist": "Rajesh Krishnan, Swarnalatha",
+    "file": "songs/Preethiye Ninna (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-preethiye-ninna.jpg",
+    "duration": 283.01
+  },
+  {
+    "title": "Priya Priya",
+    "artist": "S.P. Balasubrahmanyam, Sangeetha, Deva",
+    "file": "songs/Priya Priya (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-priya-priya.jpg",
+    "duration": 253.52
+  },
+  {
+    "title": "Saagariye",
+    "artist": "—",
+    "file": "songs/Saagariye (PenduJatt.dev).mp3",
+    "cover": "favicon.png",
+    "duration": 262.11
+  },
+  {
+    "title": "Sadillade",
+    "artist": "Udit Narayan, Sowmya Raoh, Gurukiran",
+    "file": "songs/Sadillade (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-sadillade.jpg",
+    "duration": 293.22
+  },
+  {
+    "title": "Serithu Mana",
+    "artist": "Sonu Nigam, Shreya Goshal, Gurukiran",
+    "file": "songs/Serithu Mana (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-serithu-mana.jpg",
+    "duration": 302.16
+  },
+  {
+    "title": "Srigandada Gombe",
+    "artist": "Rajesh Krishnan, K. S. Chithra, K. Kalyan",
+    "file": "songs/Srigandada Gombe (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-srigandada-gombe.jpg",
+    "duration": 328.88
+  },
+  {
+    "title": "Telephone Gelathi",
+    "artist": "Rajesh Krishnan",
+    "file": "songs/Telephone Gelathi (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-telephone-gelathi.jpg",
+    "duration": 330.0
+  },
+  {
+    "title": "Usiraguve Hasiraguve",
+    "artist": "K. Kalyan, Srinivas, Shreya Ghoshal",
+    "file": "songs/Usiraguve Hasiraguve (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-usiraguve-hasiraguve.jpg",
+    "duration": 261.8
+  },
+  {
+    "title": "Usire Usire",
+    "artist": "Rajesh Krishnan",
+    "file": "songs/Usire Usire (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-usire-usire.jpg",
+    "duration": 339.02
+  },
+  {
+    "title": "Vasantha Masadalli",
+    "artist": "Unni Krishnan, Anuradha Sriram, Kichcha Sudeepa",
+    "file": "songs/Vasantha Masadalli (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-vasantha-masadalli.jpg",
+    "duration": 344.45
+  },
+  {
+    "title": "Yamini Yamini",
+    "artist": "S.P. Balasubrahmanyam, K. S. Chithra",
+    "file": "songs/Yamini Yamini (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-yamini-yamini.jpg",
+    "duration": 291.94
+  },
+  {
+    "title": "Yello Jogappa",
+    "artist": "Shankarmahadevan, Sunitha S. Murali, Gurukiran",
+    "file": "songs/Yello Jogappa (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-yello-jogappa.jpg",
+    "duration": 322.09
+  },
+  {
+    "title": "Yendu Kanda Kanasu",
+    "artist": "K. Kalyan, Rajesh Krishnan, Kavita Krishnamurthy",
+    "file": "songs/Yendu Kanda Kanasu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-yendu-kanda-kanasu.jpg",
+    "duration": 348.37
+  }
+];
+
+
+/* =========================================================
+   PLAYER STATE AND ELEMENTS
+========================================================= */
+
+let currentSongIndex = 0;
+let isShuffled = false;
+
+const audio = new Audio();
+audio.preload = "metadata";
+
+const player = document.getElementById("player");
+const albumImage = document.getElementById("albumImage");
+const songTitle = document.getElementById("songTitle");
+const artistName = document.getElementById("artistName");
+const playButton = document.getElementById("playButton");
+const playIcon = document.getElementById("playIcon");
+const nextButton = document.getElementById("nextButton");
+const previousButton = document.getElementById("previousButton");
+const shuffleButton = document.getElementById("shuffleButton");
+const playlistButton = document.getElementById("playlistButton");
+const playlistPanel = document.getElementById("playlistPanel");
+const closePlaylist = document.getElementById("closePlaylist");
+const progress = document.getElementById("progress");
+const progressFill = document.getElementById("progressFill");
+const currentTimeElement = document.getElementById("currentTime");
+const durationElement = document.getElementById("duration");
+const indiaTime = document.getElementById("indiaTime");
+
+
+/* =========================================================
+   SONG LOADING AND PLAYBACK
+========================================================= */
+
+function loadSong(index) {
+  const song = songs[index];
+  if (!song) return;
+
+  currentSongIndex = index;
+  audio.pause();
+  audio.src = encodeURI(song.file);
+  audio.load();
+
+  songTitle.textContent = song.title;
+  artistName.textContent = song.artist;
+  albumImage.src = encodeURI(song.cover);
+  albumImage.alt = `${song.title} cover`;
+  progressFill.style.width = "0%";
+  currentTimeElement.textContent = "0:00";
+  durationElement.textContent = "--:--";
+
+  updatePlaylistHighlight();
+}
+
+function playSong() {
+  audio.play().catch(function (error) {
+    console.error("Audio playback failed:", error);
+    console.error("File being played:", audio.src);
+  });
+}
+
+function stopSong() {
+  audio.pause();
+  audio.currentTime = 0;
+  progressFill.style.width = "0%";
+  currentTimeElement.textContent = "0:00";
+}
+
+function updatePlayButton(isPlaying) {
+  const label = isPlaying ? "Stop" : "Play";
+  playIcon.className = isPlaying ? "icon-stop" : "icon-play";
+  playButton.setAttribute("aria-label", label);
+  playButton.title = label;
+}
+
+playButton.addEventListener("click", function () {
+  if (audio.paused) {
+    playSong();
+  } else {
+    stopSong();
+  }
+});
+
+audio.addEventListener("play", function () {
+  player.classList.add("playing");
+  updatePlayButton(true);
+});
+
+audio.addEventListener("pause", function () {
+  player.classList.remove("playing");
+  updatePlayButton(false);
+});
+
+audio.addEventListener("ended", nextSong);
+
+audio.addEventListener("error", function () {
+  console.error("Could not load audio:", audio.src);
+});
+
+audio.addEventListener("loadedmetadata", function () {
+  if (Number.isFinite(audio.duration)) {
+    durationElement.textContent = formatTime(audio.duration);
+  }
+});
+
+audio.addEventListener("timeupdate", function () {
+  if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+  const percentage = (audio.currentTime / audio.duration) * 100;
+  progressFill.style.width = `${percentage}%`;
+  currentTimeElement.textContent = formatTime(audio.currentTime);
+});
+
+
+/* =========================================================
+   PREVIOUS, NEXT, AND SHUFFLE
+========================================================= */
+
+function getNextIndex() {
+  if (!isShuffled || songs.length < 2) {
+    return (currentSongIndex + 1) % songs.length;
+  }
+
+  let randomIndex = currentSongIndex;
+  while (randomIndex === currentSongIndex) {
+    randomIndex = Math.floor(Math.random() * songs.length);
+  }
+  return randomIndex;
+}
+
+function nextSong() {
+  if (!songs.length) return;
+  loadSong(getNextIndex());
+  playSong();
+}
+
+function previousSong() {
+  if (!songs.length) return;
+  const previousIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+  loadSong(previousIndex);
+  playSong();
+}
+
+nextButton.addEventListener("click", nextSong);
+previousButton.addEventListener("click", previousSong);
+
+shuffleButton.addEventListener("click", function () {
+  isShuffled = !isShuffled;
+  shuffleButton.classList.toggle("active", isShuffled);
+  shuffleButton.title = isShuffled ? "Shuffle ON" : "Shuffle OFF";
+  shuffleButton.setAttribute("aria-label", shuffleButton.title);
+});
+
+
+/* =========================================================
+   SEEK BAR AND TIME DISPLAY
+========================================================= */
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+  return `${minutes}:${String(remaining).padStart(2, "0")}`;
+}
+
+progress.addEventListener("click", function (event) {
+  if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+
+  const rect = progress.getBoundingClientRect();
+  const fraction = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+  audio.currentTime = fraction * audio.duration;
+});
+
+
+/* =========================================================
+   INDIA TIME AND ROTATING CAPTIONS
+========================================================= */
+
+function updateIndiaTime() {
+  const time = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true
+  }).format(new Date());
+
+  indiaTime.textContent = time.toUpperCase();
+}
+
+const captions = [
+  "ಮಳೆ, ಹಾಡು, ರಾತ್ರಿ... ಅಷ್ಟೇ.",
+  "ಮಳೆಯ ಜೊತೆ ಒಂದು ಹಾಡು ಕೇಳೋಣ ☔",
+  "ಇವತ್ತು ಹೊರಗೆ ಹೋಗೋ mood ಇಲ್ಲ.",
+  "ಒಂದು ಹಾಡು ಮುಗಿಯಲಿ... ಆಮೇಲೆ ನೋಡೋಣ.",
+  "Rain outside. Music inside.",
+  "ಕಿಟಕಿ, ಮಳೆ, ಹಾಡು — perfect.",
+  "ಇನ್ನೊಂದು ಹಾಡು... ಪಕ್ಕಾ ಕೊನೆಯದು.",
+  "ಮಳೆ ಬರ್ತಿದೆ. Playlist ಕೂಡ ready.",
+  "ಕೆಲವು ರಾತ್ರಿಗಳು ಹಾಡುಗಳಿಗಾಗಿಯೇ.",
+  "Lights low. Volume up."
+];
+
+let captionIndex = 0;
+const caption = document.getElementById("caption");
+
+function changeCaption() {
+  caption.style.opacity = "0";
+  setTimeout(function () {
+    captionIndex = (captionIndex + 1) % captions.length;
+    caption.textContent = captions[captionIndex];
+    caption.style.opacity = "0.78";
+  }, 350);
+}
+
+updateIndiaTime();
+setInterval(updateIndiaTime, 30000);
+setInterval(changeCaption, 6000);
+
+
+/* =========================================================
+   PLAYLIST PANEL
+========================================================= */
+
+function createPlaylist() {
+  const frame = document.querySelector(".playlist-frame");
+  frame.replaceChildren();
+
+  songs.forEach(function (song, index) {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "local-song";
+
+    const number = document.createElement("span");
+    number.className = "local-song-number";
+    number.textContent = String(index + 1);
+
+    const cover = document.createElement("span");
+    cover.className = "playlist-cover";
+    const image = document.createElement("img");
+    image.src = encodeURI(song.cover);
+    image.alt = `${song.title} cover`;
+    cover.appendChild(image);
+
+    const info = document.createElement("span");
+    info.className = "local-song-info";
+    const title = document.createElement("strong");
+    title.textContent = song.title;
+    const artist = document.createElement("small");
+    artist.textContent = song.artist;
+    info.append(title, artist);
+
+    const play = document.createElement("span");
+    play.className = "local-song-play";
+    play.textContent = "▶";
+    play.setAttribute("aria-hidden", "true");
+
+    item.append(number, cover, info, play);
+    item.addEventListener("click", function () {
+      loadSong(index);
+      playSong();
+      playlistPanel.classList.remove("open");
+    });
+
+    frame.appendChild(item);
+  });
+
+  updatePlaylistHighlight();
+}
+
+function updatePlaylistHighlight() {
+  document.querySelectorAll(".local-song").forEach(function (item, index) {
+    item.style.background = index === currentSongIndex
+      ? "rgba(217,150,82,0.16)"
+      : "rgba(255,255,255,0.045)";
+  });
+}
+
+playlistButton.addEventListener("click", function () {
+  playlistPanel.classList.add("open");
+});
+
+closePlaylist.addEventListener("click", function () {
+  playlistPanel.classList.remove("open");
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    playlistPanel.classList.remove("open");
+  }
+});
+
+function formatPlaylistDuration(totalSeconds) {
+  const totalMinutes = Math.floor(totalSeconds / 60);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+
+  if (hours > 0) {
+    return `${hours}h ${minutes}m`;
+  }
+
+  return `${minutes}m`;
+}
+
+function updatePlaylistDuration() {
+  const durationLabel = document.getElementById("playlistTotalDuration");
+  const totalSeconds = songs.reduce(function (total, song) {
+    return total + (Number(song.duration) || 0);
+  }, 0);
+
+  const songLabel = songs.length === 1 ? "song" : "songs";
+  durationLabel.textContent = `${songs.length} ${songLabel} · ${formatPlaylistDuration(totalSeconds)}`;
+}
+
+const sceneVideo = document.getElementById("sceneVideo");
+const scene = document.querySelector(".scene");
+const mobileVideoQuery = window.matchMedia("(max-width: 650px)");
+let activeBackgroundVideo = "";
+let activeSceneName = "";
+
+// India time: morning 05:00–15:59, evening 16:00–19:59, rainy night otherwise.
+function getIndiaHour() {
+  return Number(new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    hourCycle: "h23"
+  }).format(new Date()));
+}
+
+function updateBackgroundScene() {
+  const hour = getIndiaHour();
+  const sceneName = hour >= 5 && hour < 16
+    ? "morning"
+    : hour >= 16 && hour < 20
+      ? "evening"
+      : "night";
+
+  if (sceneName !== activeSceneName) {
+    scene.classList.remove("morning", "evening", "night");
+    scene.classList.add(sceneName);
+    activeSceneName = sceneName;
+  }
+
+  let source;
+  if (sceneName === "morning") {
+    source = sceneVideo.dataset.morningSrc;
+  } else if (sceneName === "evening") {
+    source = sceneVideo.dataset.eveningSrc;
+  } else {
+    source = mobileVideoQuery.matches
+      ? sceneVideo.dataset.mobileSrc
+      : sceneVideo.dataset.desktopSrc;
+  }
+
+  sceneVideo.muted = true;
+  sceneVideo.volume = 0;
+
+  if (source !== activeBackgroundVideo) {
+    sceneVideo.pause();
+    activeBackgroundVideo = source;
+    sceneVideo.src = source;
+    sceneVideo.load();
+  }
+
+  if (sceneVideo.paused) {
+    sceneVideo.play().catch(function () {});
+  }
+}
+
+updateBackgroundScene();
+setInterval(updateBackgroundScene, 60000);
+
+if (mobileVideoQuery.addEventListener) {
+  mobileVideoQuery.addEventListener("change", updateBackgroundScene);
+} else {
+  mobileVideoQuery.addListener(updateBackgroundScene);
+}
+
+loadSong(0);
+createPlaylist();
+updatePlaylistDuration();
