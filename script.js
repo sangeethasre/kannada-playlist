@@ -688,9 +688,13 @@ function updateBackgroundScene() {
 
   let source;
   if (sceneName === "morning") {
-    source = sceneVideo.dataset.morningSrc;
+    source = mobileVideoQuery.matches
+      ? sceneVideo.dataset.mobileMorningSrc
+      : sceneVideo.dataset.morningSrc;
   } else if (sceneName === "evening") {
-    source = sceneVideo.dataset.eveningSrc;
+    source = mobileVideoQuery.matches
+      ? sceneVideo.dataset.mobileEveningSrc
+      : sceneVideo.dataset.eveningSrc;
   } else {
     source = mobileVideoQuery.matches
       ? sceneVideo.dataset.mobileSrc
