@@ -537,6 +537,9 @@ const songs = [
   }
 ];
 
+// Keep the visible playlist and normal next/previous order alphabetical.
+songs.sort((left, right) => left.title.localeCompare(right.title, "en", { sensitivity: "base" }));
+
 
 /* =========================================================
    PLAYER STATE AND ELEMENTS
@@ -544,6 +547,8 @@ const songs = [
 
 let currentSongIndex = 0;
 let isShuffled = false;
+let shuffleOrder = [];
+let shufflePosition = -1;
 
 const audio = new Audio();
 audio.preload = "metadata";
@@ -571,9 +576,13 @@ const indiaTime = document.getElementById("indiaTime");
    SONG LOADING AND PLAYBACK
 ========================================================= */
 
-function loadSong(index) {
+function loadSong(index, preserveShuffleOrder = false) {
   const song = songs[index];
   if (!song) return;
+
+  if (isShuffled && !preserveShuffleOrder) {
+    resetShuffleOrder(index);
+  }
 
   currentSongIndex = index;
   audio.pause();
@@ -655,26 +664,69 @@ audio.addEventListener("timeupdate", function () {
    PREVIOUS, NEXT, AND SHUFFLE
 ========================================================= */
 
+function resetShuffleOrder(startIndex = currentSongIndex) {
+  const upcomingIndexes = songs
+    .map(function (_, index) { return index; })
+    .filter(function (index) { return index !== startIndex; });
+
+  for (let index = upcomingIndexes.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [upcomingIndexes[index], upcomingIndexes[randomIndex]] = [
+      upcomingIndexes[randomIndex],
+      upcomingIndexes[index]
+    ];
+  }
+
+  shuffleOrder = [startIndex, ...upcomingIndexes];
+  shufflePosition = 0;
+}
+
 function getNextIndex() {
+  if (!songs.length) return -1;
   if (!isShuffled || songs.length < 2) {
     return (currentSongIndex + 1) % songs.length;
   }
 
-  let randomIndex = currentSongIndex;
-  while (randomIndex === currentSongIndex) {
-    randomIndex = Math.floor(Math.random() * songs.length);
+  if (
+    shuffleOrder.length !== songs.length ||
+    shufflePosition < 0 ||
+    shuffleOrder[shufflePosition] !== currentSongIndex
+  ) {
+    resetShuffleOrder(currentSongIndex);
   }
-  return randomIndex;
+
+  if (shufflePosition >= shuffleOrder.length - 1) {
+    resetShuffleOrder(currentSongIndex);
+  }
+
+  shufflePosition += 1;
+  return shuffleOrder[shufflePosition];
 }
 
 function nextSong() {
   if (!songs.length) return;
-  loadSong(getNextIndex());
+  const nextIndex = getNextIndex();
+  if (nextIndex < 0) return;
+  loadSong(nextIndex, true);
   playSong();
 }
 
 function previousSong() {
   if (!songs.length) return;
+
+  if (isShuffled) {
+    if (shufflePosition > 0) {
+      shufflePosition -= 1;
+      loadSong(shuffleOrder[shufflePosition], true);
+    } else {
+      audio.currentTime = 0;
+      progressFill.style.width = "0%";
+      currentTimeElement.textContent = "0:00";
+    }
+    playSong();
+    return;
+  }
+
   const previousIndex = (currentSongIndex - 1 + songs.length) % songs.length;
   loadSong(previousIndex);
   playSong();
@@ -685,9 +737,18 @@ previousButton.addEventListener("click", previousSong);
 
 shuffleButton.addEventListener("click", function () {
   isShuffled = !isShuffled;
+  if (isShuffled) {
+    resetShuffleOrder(currentSongIndex);
+  } else {
+    shuffleOrder = [];
+    shufflePosition = -1;
+  }
+
   shuffleButton.classList.toggle("active", isShuffled);
-  shuffleButton.title = isShuffled ? "Shuffle ON" : "Shuffle OFF";
-  shuffleButton.setAttribute("aria-label", shuffleButton.title);
+  const shuffleLabel = isShuffled ? "Shuffle on" : "Shuffle off";
+  shuffleButton.title = shuffleLabel;
+  shuffleButton.setAttribute("aria-label", shuffleLabel);
+  shuffleButton.setAttribute("aria-pressed", String(isShuffled));
 });
 
 
