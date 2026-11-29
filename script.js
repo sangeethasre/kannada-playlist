@@ -534,6 +534,223 @@ const songs = [
     "file": "songs/Hudugi Hudugi (PenduJatt.dev).mp3",
     "cover": "Covers/embedded-hudugi-hudugi.jpg",
     "duration": 311.01
+  },
+  {
+    "title": "Aaradha Gaaya",
+    "artist": "Vishal Mishra, Yogaraj Bhat",
+    "file": "songs/Aaradha Gaaya (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-aaradha-gaaya.jpg",
+    "duration": 320.97
+  },
+  {
+    "title": "Aramage",
+    "artist": "Sonu Nigam, Shreya Ghoshal, Mano Murthy",
+    "file": "songs/Aramage (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-aramage.jpg",
+    "duration": 293.67
+  },
+  {
+    "title": "Avarivarajothe",
+    "artist": "Sonu Nigam, Anuradha Bhat",
+    "file": "songs/Avarivarajothe (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-avarivarajothe.jpg",
+    "duration": 253.31
+  },
+  {
+    "title": "Bisilu Kudureyondu",
+    "artist": "Rajesh Krishnan, Yogaraj Bhat",
+    "file": "songs/Bisilu Kudureyondu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-bisilu-kudureyondu.jpg",
+    "duration": 202.95
+  },
+  {
+    "title": "Chendutiya Pakkadali",
+    "artist": "Sonu Nigam",
+    "file": "songs/Chendutiya Pakkadali (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-chendutiya-pakkadali.jpg",
+    "duration": 330.81
+  },
+  {
+    "title": "Chinna Hele Hegiruve",
+    "artist": "Sonu Nigam, Shreya Ghoshal",
+    "file": "songs/Chinna Hele Hegiruve (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-chinna-hele-hegiruve.jpg",
+    "duration": 313.29
+  },
+  {
+    "title": "Ello Maleyagide",
+    "artist": "Sonu Nigam, Mano Murthy",
+    "file": "songs/Ello Maleyagide (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ello-maleyagide.jpg",
+    "duration": 249.08
+  },
+  {
+    "title": "Eradu Jadeyannu",
+    "artist": "Sonu Nigam, Shreya Ghoshal",
+    "file": "songs/Eradu Jadeyannu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-eradu-jadeyannu.jpg",
+    "duration": 285.44
+  },
+  {
+    "title": "Gaganave Baagi",
+    "artist": "Shreya Ghoshal",
+    "file": "songs/Gaganave Baagi (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-gaganave-baagi.jpg",
+    "duration": 281.29
+  },
+  {
+    "title": "Geleyane",
+    "artist": "V.Nagendra Prasad, Kichcha Sudeepa, Dr. Shamitha Malnad",
+    "file": "songs/Geleyane (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-geleyane.jpg",
+    "duration": 236.33
+  },
+  {
+    "title": "Hrudayave Bayaside Ninnane",
+    "artist": "Sonu Nigam",
+    "file": "songs/Hrudayave Bayaside Ninnane (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-hrudayave-bayaside-ninnane.jpg",
+    "duration": 253.39
+  },
+  {
+    "title": "Jotheyalli Nee Baro",
+    "artist": "Shaan, Shreya Goshal, Sujeet Shetty",
+    "file": "songs/Jotheyalli Nee Baro (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-jotheyalli-nee-baro.jpg",
+    "duration": 285.1
+  },
+  {
+    "title": "Just Maath Maathalli",
+    "artist": "Raghu Dixit",
+    "file": "songs/Just Maath Maathalli (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-munjaane-manjalli.jpg",
+    "duration": 155.48
+  },
+  {
+    "title": "Kaddu Kaddu",
+    "artist": "Rajesh Krishna, Chitra",
+    "file": "songs/Kaddu Kaddu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-kaddu-kaddu.jpg",
+    "duration": 301.09
+  },
+  {
+    "title": "Kalli Ivallu",
+    "artist": "V. Harikrishna, V.Nagendra Prasad, Sonu Nigam, Shreya Ghoshal",
+    "file": "songs/Kalli Ivallu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-kalli-ivallu.jpg",
+    "duration": 314.93
+  },
+  {
+    "title": "Matinalli Helalarenu",
+    "artist": "Sonu Nigam",
+    "file": "songs/Matinalli Helalarenu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-chinna-hele-hegiruve.jpg",
+    "duration": 324.91
+  },
+  {
+    "title": "Midiva Ninna",
+    "artist": "Sonu Nigam, Shreya Ghoshal",
+    "file": "songs/Midiva Ninna (PenduJatt.dev).mp3",
+    "cover": "Covers/midiva-ninna.jpg",
+    "duration": 291.74
+  },
+  {
+    "title": "Naa Naguva Modalene",
+    "artist": "Shreya Ghoshal, Mano Murthy",
+    "file": "songs/Naa Naguva Modalene (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ello-maleyagide.jpg",
+    "duration": 271.6
+  },
+  {
+    "title": "Nanna Tuttialli",
+    "artist": "Udit Narayan, Sowmya Raoh",
+    "file": "songs/Nanna Tuttialli (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nanna-tuttialli.jpg",
+    "duration": 260.18
+  },
+  {
+    "title": "Nee Nenedare",
+    "artist": "Sonu Nigam",
+    "file": "songs/Nee Nenedare (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nee-nenedare.jpg",
+    "duration": 262.3
+  },
+  {
+    "title": "Neeli Neeli",
+    "artist": "Javed Ali, Shreya Ghoshal",
+    "file": "songs/Neeli Neeli (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-neeli-neeli.jpg",
+    "duration": 269.79
+  },
+  {
+    "title": "Neenendare Nannage Ishta Kano",
+    "artist": "Sonu Nigam, Priya Hemesh",
+    "file": "songs/Neenendare Nannage Ishta Kano (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-neenendare-nannage-ishta-kano.jpg",
+    "duration": 278.1
+  },
+  {
+    "title": "Ninagende Visheshavaada Maahithi",
+    "artist": "Manikanth Kadri, Hansika Iyer",
+    "file": "songs/Ninagende Visheshavaada Maahithi (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ninagende-visheshavaada-maahithi.jpg",
+    "duration": 266.76
+  },
+  {
+    "title": "Nudisale",
+    "artist": "Yogaraj Bhat, Sonu Nigam, Anuradha Sriram",
+    "file": "songs/Nudisale (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nudisale.jpg",
+    "duration": 288.42
+  },
+  {
+    "title": "Thangaliyalli",
+    "artist": "S. Narayan, Shreya Ghoshal, Karthik",
+    "file": "songs/Thangaliyalli (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-thangaliyalli.jpg",
+    "duration": 257.91
+  },
+  {
+    "title": "Thara",
+    "artist": "Kichcha Sudeepa, Dr. Shamitha Malnad, Ghouse Peer",
+    "file": "songs/Thara (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-geleyane.jpg",
+    "duration": 280.06
+  },
+  {
+    "title": "Udisuve",
+    "artist": "Sonu Nigam",
+    "file": "songs/Udisuve (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-udisuve.jpg",
+    "duration": 292.49
+  },
+  {
+    "title": "Upavasa",
+    "artist": "Sonu Nigam, Shreya Ghoshal, Ghouse Peer",
+    "file": "songs/Upavasa (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-upavasa.jpg",
+    "duration": 246.02
+  },
+  {
+    "title": "Yello Jhinugiruva",
+    "artist": "Shreya Ghoshal",
+    "file": "songs/Yello Jhinugiruva (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-munjaane-manjalli.jpg",
+    "duration": 284.63
+  },
+  {
+    "title": "Yenappa",
+    "artist": "Tippu, Ghouse Peer",
+    "file": "songs/Yenappa (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-upavasa.jpg",
+    "duration": 210.13
+  },
+  {
+    "title": "Yeno Yeno Aagide",
+    "artist": "Haricharan, Apoorva Sridhar, Kaviraj",
+    "file": "songs/Yeno Yeno Aagide (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-bisilu-kudureyondu.jpg",
+    "duration": 306.42
   }
 ];
 
@@ -736,9 +953,16 @@ nextButton.addEventListener("click", nextSong);
 previousButton.addEventListener("click", previousSong);
 
 shuffleButton.addEventListener("click", function () {
+  const wasPlaying = !audio.paused;
   isShuffled = !isShuffled;
+
   if (isShuffled) {
     resetShuffleOrder(currentSongIndex);
+    if (songs.length > 1) {
+      const shuffledIndex = getNextIndex();
+      loadSong(shuffledIndex, true);
+      if (wasPlaying) playSong();
+    }
   } else {
     shuffleOrder = [];
     shufflePosition = -1;
