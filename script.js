@@ -1112,7 +1112,6 @@ function updatePlaylistDuration() {
 
 const sceneVideo = document.getElementById("sceneVideo");
 const scene = document.querySelector(".scene");
-const mobileVideoQuery = window.matchMedia("(max-width: 650px)");
 let activeBackgroundVideo = "";
 let activeSceneName = "";
 
@@ -1139,20 +1138,11 @@ function updateBackgroundScene() {
     activeSceneName = sceneName;
   }
 
-  let source;
-  if (sceneName === "morning") {
-    source = mobileVideoQuery.matches
-      ? sceneVideo.dataset.mobileMorningSrc
-      : sceneVideo.dataset.morningSrc;
-  } else if (sceneName === "evening") {
-    source = mobileVideoQuery.matches
-      ? sceneVideo.dataset.mobileEveningSrc
-      : sceneVideo.dataset.eveningSrc;
-  } else {
-    source = mobileVideoQuery.matches
-      ? sceneVideo.dataset.mobileSrc
-      : sceneVideo.dataset.desktopSrc;
-  }
+  const source = sceneName === "morning"
+    ? sceneVideo.dataset.morningSrc
+    : sceneName === "evening"
+      ? sceneVideo.dataset.eveningSrc
+      : sceneVideo.dataset.nightSrc;
 
   sceneVideo.muted = true;
   sceneVideo.volume = 0;
@@ -1171,12 +1161,6 @@ function updateBackgroundScene() {
 
 updateBackgroundScene();
 setInterval(updateBackgroundScene, 60000);
-
-if (mobileVideoQuery.addEventListener) {
-  mobileVideoQuery.addEventListener("change", updateBackgroundScene);
-} else {
-  mobileVideoQuery.addListener(updateBackgroundScene);
-}
 
 const listenerStatus = document.getElementById("listenerStatus");
 const listenerCountElement = document.getElementById("listenerCount");
