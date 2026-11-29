@@ -366,6 +366,174 @@ const songs = [
     "file": "songs/Yendu Kanda Kanasu (PenduJatt.dev).mp3",
     "cover": "Covers/embedded-yendu-kanda-kanasu.jpg",
     "duration": 348.37
+  },
+  {
+    "title": "Hoo Kanasa Jokali",
+    "artist": "Hemanth, Nandhitha, Sadhu Kokila",
+    "file": "songs/Hoo Kanasa Jokali (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-hoo-kanasa-jokali.jpg",
+    "duration": 268.56
+  },
+  {
+    "title": "En Chanda",
+    "artist": "Shreya Goshal, Mani Sharma",
+    "file": "songs/En Chanda (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-en-chanda.jpg",
+    "duration": 307.36
+  },
+  {
+    "title": "Jothe Jotheyali",
+    "artist": "Puneeth Rajkumar, Shreya Ghoshal",
+    "file": "songs/Jothe Jotheyali (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-jothe-jotheyali.jpg",
+    "duration": 298.79
+  },
+  {
+    "title": "Surya Kannu",
+    "artist": "Rajesh Krishnan, V. Harikrishna",
+    "file": "songs/Surya Kannu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-surya-kannu.jpg",
+    "duration": 150.75
+  },
+  {
+    "title": "Isthanu",
+    "artist": "Udit Narayan, Nanditha",
+    "file": "songs/Isthanu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-isthanu.jpg",
+    "duration": 258.93
+  },
+  {
+    "title": "Ninnidale",
+    "artist": "Sonu Nigam",
+    "file": "songs/Ninnidale (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ninnidale.jpg",
+    "duration": 78.65
+  },
+  {
+    "title": "Jaji Mallige",
+    "artist": "Vijay Ragavendra, Shreya Goshal, S.A. Rajkumar",
+    "file": "songs/Jaji Mallige (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-jaji-mallige.jpg",
+    "duration": 319.01
+  },
+  {
+    "title": "Ade Bhoomi Ade Baanu",
+    "artist": "Sonu Nigam",
+    "file": "songs/Ade Bhoomi Ade Baanu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ade-bhoomi-ade-baanu.jpg",
+    "duration": 324.39
+  },
+  {
+    "title": "Summane Summane",
+    "artist": "Bombay Jayashri, V. Harikrishna",
+    "file": "songs/Summane Summane (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-surya-kannu.jpg",
+    "duration": 287.74
+  },
+  {
+    "title": "Ee Sanje Yakagide",
+    "artist": "Sonu Nigam",
+    "file": "songs/Ee Sanje Yakagide (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ee-sanje-yakagide.jpg",
+    "duration": 312.11
+  },
+  {
+    "title": "Nee Sheetala",
+    "artist": "Sonu Nigam, K. S. Chithra, R.P. Patnaik",
+    "file": "songs/Nee Sheetala (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nee-sheetala.jpg",
+    "duration": 261.02
+  },
+  {
+    "title": "Yeno Onthara",
+    "artist": "Shaan, Shreya Ghoshal",
+    "file": "songs/Yeno Onthara (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-yeno-onthara.jpg",
+    "duration": 297.8
+  },
+  {
+    "title": "Ondonde",
+    "artist": "Rajesh, Raksha Arvindu, Sadhu Kokila",
+    "file": "songs/Ondonde (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ondonde.jpg",
+    "duration": 272.74
+  },
+  {
+    "title": "Kavithe Kavithe",
+    "artist": "Vijay Prakash, V. Harikrishna",
+    "file": "songs/Kavithe Kavithe (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-kavithe-kavithe.jpg",
+    "duration": 254.82
+  },
+  {
+    "title": "Ninaane Ninaane",
+    "artist": "Kunal Ganjawala, K. S. Chithra, Sadhu Kokila",
+    "file": "songs/Ninaane Ninaane (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ninaane-ninaane.jpg",
+    "duration": 305.19
+  },
+  {
+    "title": "Saviyo Saviyo",
+    "artist": "R. P. Patnaik, Sonu Nigam, Shreya Ghoshal",
+    "file": "songs/Saviyo Saviyo (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-saviyo-saviyo.jpg",
+    "duration": 333.53
+  },
+  {
+    "title": "Mungaru Maleye",
+    "artist": "Yogaraj Bhat, Sonu Nigam",
+    "file": "songs/Mungaru Maleye (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-mungaru-maleye.jpg",
+    "duration": 289.99
+  },
+  {
+    "title": "Yenaithu Nanage Ee Dina",
+    "artist": "Kunal Ganjawala, Mani Sharma",
+    "file": "songs/Yenaithu Nanage Ee Dina (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-yenaithu-nanage-ee-dina.jpg",
+    "duration": 301.61
+  },
+  {
+    "title": "Haage Summane",
+    "artist": "Sonu Nigam",
+    "file": "songs/Haage Summane (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-haage-summane.jpg",
+    "duration": 292.47
+  },
+  {
+    "title": "Minchagi Neenu",
+    "artist": "Sonu Nigam, V. Harikrishna",
+    "file": "songs/Minchagi Neenu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-minchagi-neenu.jpg",
+    "duration": 265.46
+  },
+  {
+    "title": "Nenapirali Preethi Patavalla",
+    "artist": "Chethan Sosca, K. S. Chithra, Hamsalekha",
+    "file": "songs/Nenapirali Preethi Patavalla (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-nenapirali-preethi-patavalla.jpg",
+    "duration": 374.02
+  },
+  {
+    "title": "Mathu Nannolu",
+    "artist": "Sonu Nigam, Shreya Goshal, V. Harikrishna",
+    "file": "songs/Mathu Nannolu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-mathu-nannolu.jpg",
+    "duration": 311.72
+  },
+  {
+    "title": "Ommomme Heegu",
+    "artist": "Aisha Chennai, Jubin",
+    "file": "songs/Ommomme Heegu (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-ommomme-heegu.jpg",
+    "duration": 257.62
+  },
+  {
+    "title": "Hudugi Hudugi",
+    "artist": "Kunal Ganjawala",
+    "file": "songs/Hudugi Hudugi (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-hudugi-hudugi.jpg",
+    "duration": 311.01
   }
 ];
 
