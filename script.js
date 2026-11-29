@@ -793,6 +793,25 @@ const indiaTime = document.getElementById("indiaTime");
    SONG LOADING AND PLAYBACK
 ========================================================= */
 
+function updateMediaSessionMetadata(song) {
+  if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
+
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: song.title,
+    artist: song.artist || "Kannada Playlist",
+    album: "Kannada Playlist",
+    artwork: [{
+      src: new URL(song.cover, document.baseURI).href
+    }]
+  });
+}
+
+function updateMediaSessionPlaybackState(state) {
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.playbackState = state;
+  }
+}
+
 function loadSong(index, preserveShuffleOrder = false) {
   const song = songs[index];
   if (!song) return;
@@ -815,6 +834,7 @@ function loadSong(index, preserveShuffleOrder = false) {
   durationElement.textContent = "--:--";
 
   updatePlaylistHighlight();
+  updateMediaSessionMetadata(song);
 }
 
 function playSong() {
@@ -847,11 +867,13 @@ playButton.addEventListener("click", function () {
 });
 
 audio.addEventListener("play", function () {
+  updateMediaSessionPlaybackState("playing");
   player.classList.add("playing");
   updatePlayButton(true);
 });
 
 audio.addEventListener("pause", function () {
+  updateMediaSessionPlaybackState("paused");
   player.classList.remove("playing");
   updatePlayButton(false);
 });
@@ -951,6 +973,21 @@ function previousSong() {
 
 nextButton.addEventListener("click", nextSong);
 previousButton.addEventListener("click", previousSong);
+
+function setMediaSessionAction(action, handler) {
+  if (!("mediaSession" in navigator) || typeof navigator.mediaSession.setActionHandler !== "function") return;
+
+  try {
+    navigator.mediaSession.setActionHandler(action, handler);
+  } catch (error) {
+    // Some browsers expose Media Session without supporting every action.
+  }
+}
+
+setMediaSessionAction("play", playSong);
+setMediaSessionAction("pause", function () { audio.pause(); });
+setMediaSessionAction("previoustrack", previousSong);
+setMediaSessionAction("nexttrack", nextSong);
 
 shuffleButton.addEventListener("click", function () {
   const wasPlaying = !audio.paused;
