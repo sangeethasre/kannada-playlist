@@ -291,13 +291,6 @@ const songs = [
     "duration": 253.52
   },
   {
-    "title": "Saagariye",
-    "artist": "—",
-    "file": "songs/Saagariye (PenduJatt.dev).mp3",
-    "cover": "favicon.png",
-    "duration": 262.11
-  },
-  {
     "title": "Sadillade",
     "artist": "Udit Narayan, Sowmya Raoh, Gurukiran",
     "file": "songs/Sadillade (PenduJatt.dev).mp3",
@@ -401,13 +394,6 @@ const songs = [
     "file": "songs/Isthanu (PenduJatt.dev).mp3",
     "cover": "Covers/embedded-isthanu.jpg",
     "duration": 258.93
-  },
-  {
-    "title": "Ninnidale",
-    "artist": "Sonu Nigam",
-    "file": "songs/Ninnidale (PenduJatt.dev).mp3",
-    "cover": "Covers/embedded-ninnidale.jpg",
-    "duration": 78.65
   },
   {
     "title": "Jaji Mallige",
