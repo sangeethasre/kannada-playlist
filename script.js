@@ -737,6 +737,13 @@ const songs = [
     "file": "songs/Yeno Yeno Aagide (PenduJatt.dev).mp3",
     "cover": "Covers/embedded-bisilu-kudureyondu.jpg",
     "duration": 306.42
+  },
+  {
+    "title": "Malnad Adike",
+    "artist": "Deva, Sangeetha Gururaj, S. P. Balasubrahmanyam, Rajesh Krishnan",
+    "file": "songs/Malnad Adike (PenduJatt.dev).mp3",
+    "cover": "Covers/embedded-malnad-adike.jpg",
+    "duration": 336.22
   }
 ];
 
