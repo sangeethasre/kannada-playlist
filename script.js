@@ -382,13 +382,6 @@ const songs = [
     "duration": 298.79
   },
   {
-    "title": "Surya Kannu",
-    "artist": "Rajesh Krishnan, V. Harikrishna",
-    "file": "songs/Surya Kannu (PenduJatt.dev).mp3",
-    "cover": "Covers/embedded-surya-kannu.jpg",
-    "duration": 150.75
-  },
-  {
     "title": "Isthanu",
     "artist": "Udit Narayan, Nanditha",
     "file": "songs/Isthanu (PenduJatt.dev).mp3",
@@ -520,13 +513,6 @@ const songs = [
     "file": "songs/Hudugi Hudugi (PenduJatt.dev).mp3",
     "cover": "Covers/embedded-hudugi-hudugi.jpg",
     "duration": 311.01
-  },
-  {
-    "title": "Aaradha Gaaya",
-    "artist": "Vishal Mishra, Yogaraj Bhat",
-    "file": "songs/Aaradha Gaaya (PenduJatt.dev).mp3",
-    "cover": "Covers/embedded-aaradha-gaaya.jpg",
-    "duration": 320.97
   },
   {
     "title": "Aramage",
