@@ -1408,6 +1408,9 @@
 
     @media (max-width: 650px) {
 
+      .scene-backdrop {
+        background-image: url("mesthri_hindi_mb.png");
+      }
 
       .top-right {
 
@@ -1633,7 +1636,10 @@
   <main class="scene">
 
     <div class="scene-backdrop" aria-hidden="true"></div>
-    <img class="scene-background" src="mesthri_hindi.png" alt="" aria-hidden="true">
+    <picture aria-hidden="true">
+      <source media="(max-width: 650px)" srcset="mesthri_hindi_mb.png">
+      <img class="scene-background" src="mesthri_hindi.png" alt="">
+    </picture>
 
     <!-- TOP TIME -->
 
