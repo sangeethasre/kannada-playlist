@@ -79,7 +79,7 @@
 
       overflow: hidden;
 
-      background: #090706;
+      background: url("mesthri_hindi.jpeg") center center / cover no-repeat, #090706;
 
     }
 
@@ -192,6 +192,9 @@
 
       top: 28px;
       right: 5%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
 
       font-family: "DM Mono", monospace;
 
@@ -200,6 +203,44 @@
       color:
         rgba(255, 255, 255, 0.85);
 
+    }
+
+
+    .clock-time {
+      white-space: nowrap;
+    }
+
+    .language-switch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 13px;
+      border-left: 1px solid rgba(255, 255, 255, 0.28);
+      font-family: "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .language-switch a {
+      color: rgba(255, 255, 255, 0.76);
+      text-decoration: none;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+      transition: color 0.2s ease;
+    }
+
+    .language-switch a[aria-current="page"] {
+      color: rgba(255, 198, 137, 0.98);
+    }
+
+    .language-switch a:hover,
+    .language-switch a:focus-visible {
+      color: #fff9f2;
+    }
+
+    .language-switch a:focus-visible {
+      outline: 1px solid currentColor;
+      outline-offset: 4px;
+      border-radius: 2px;
     }
 
 
@@ -1336,9 +1377,16 @@
 
         top: 18px;
         right: 18px;
+        gap: 9px;
 
         font-size: 10px;
 
+      }
+
+      .language-switch {
+        gap: 8px;
+        padding-left: 9px;
+        font-size: 10px;
       }
 
 
@@ -1602,28 +1650,14 @@
 
   <main class="scene">
 
-    <video
-      id="sceneVideo"
-      class="scene-video"
-      data-morning-src="Comparing_morning_cloud_movement…_40fb09f6.mp4"
-      data-evening-src="wind_breezing_slowly_817905d8.mp4"
-      data-night-src="wind_night_618ce758_4df83c80.mp4"
-      muted
-      loop
-      playsinline
-      preload="auto"
-      aria-hidden="true"
-    >
-    </video>
-
-
     <!-- TOP TIME -->
 
-    <div
-      class="top-right"
-      id="indiaTime"
-    >
-      9:52 PM
+    <div class="top-right">
+      <span class="clock-time" id="indiaTime">9:52 PM</span>
+      <nav class="language-switch" aria-label="Choose playlist language">
+        <a href="index.html" lang="kn" hreflang="kn" title="Kannada playlist">ಕನ್ನಡ</a>
+        <a href="hindi.html" lang="hi" hreflang="hi" title="Hindi playlist" aria-current="page">हिन्दी</a>
+      </nav>
     </div>
 
 

@@ -1,4 +1,3 @@
-const sceneVideo = document.getElementById("sceneVideo");
 const scene = document.querySelector(".scene");
 const indiaTime = document.getElementById("indiaTime");
 const listenerStatus = document.getElementById("listenerStatus");
@@ -7,8 +6,6 @@ const spotifyMount = document.getElementById("spotifyEmbed");
 const spotifyFrameContainer = document.querySelector(".spotify-embed");
 const spotifyLoading = document.getElementById("spotifyLoading");
 
-let activeBackgroundVideo = "";
-let activeSceneName = "";
 let spotifyIsPlaying = false;
 let listenerSocket = null;
 let listenerReconnectTimer = null;
@@ -16,45 +13,6 @@ let listenerPingTimer = null;
 let listenerReconnectDelay = 1000;
 let listenerLastPongAt = 0;
 let listenerPageIsLeaving = false;
-
-function getIndiaHour() {
-  return Number(new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    hour: "2-digit",
-    hourCycle: "h23"
-  }).format(new Date()));
-}
-
-function updateBackgroundScene() {
-  const hour = getIndiaHour();
-  const sceneName = hour >= 5 && hour < 16
-    ? "morning"
-    : hour >= 16 && hour < 20
-      ? "evening"
-      : "night";
-
-  if (sceneName !== activeSceneName) {
-    scene.classList.remove("morning", "evening", "night");
-    scene.classList.add(sceneName);
-    activeSceneName = sceneName;
-  }
-
-  const source = sceneName === "morning"
-    ? sceneVideo.dataset.morningSrc
-    : sceneName === "evening"
-      ? sceneVideo.dataset.eveningSrc
-      : sceneVideo.dataset.nightSrc;
-
-  sceneVideo.muted = true;
-  sceneVideo.volume = 0;
-  if (source !== activeBackgroundVideo) {
-    sceneVideo.pause();
-    activeBackgroundVideo = source;
-    sceneVideo.src = source;
-    sceneVideo.load();
-  }
-  if (sceneVideo.paused) sceneVideo.play().catch(function () {});
-}
 
 function updateIndiaTime() {
   indiaTime.textContent = new Intl.DateTimeFormat("en-IN", {
@@ -192,8 +150,6 @@ window.onSpotifyIframeApiReady = function (iframeApi) {
   });
 };
 
-updateBackgroundScene();
-window.setInterval(updateBackgroundScene, 60000);
 updateIndiaTime();
 window.setInterval(updateIndiaTime, 30000);
 connectListenerCounter();
