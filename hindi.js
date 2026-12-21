@@ -8,7 +8,7 @@ const songs = Array.from({ length: 20 }, function (_, index) {
     title: `Hindi song ${number}`,
     artist: "Waiting for an offline song upload",
     file: "",
-    cover: "mesthri_hindi.jpep.webp",
+    cover: "mesthri_hindi.png",
     duration: 0
   };
 });
@@ -78,7 +78,7 @@ function loadSong(index, preserveShuffleOrder = false) {
 
   songTitle.textContent = song.title;
   artistName.textContent = song.artist;
-  albumImage.src = encodeURI(song.cover || "mesthri_hindi.jpep.webp");
+  albumImage.src = encodeURI(song.cover || "mesthri_hindi.png");
   albumImage.alt = `${song.title} cover`;
   progressFill.style.width = "0%";
   currentTimeElement.textContent = "0:00";
@@ -335,7 +335,7 @@ function createPlaylist() {
     const cover = document.createElement("span");
     cover.className = "playlist-cover";
     const image = document.createElement("img");
-    image.src = encodeURI(song.cover || "mesthri_hindi.jpep.webp");
+    image.src = encodeURI(song.cover || "mesthri_hindi.png");
     image.alt = song.file ? `${song.title} cover` : "Empty Hindi song slot";
     cover.appendChild(image);
 
@@ -421,7 +421,7 @@ function showEmptyPlayer() {
   audio.load();
   songTitle.textContent = "Hindi songs coming soon";
   artistName.textContent = "Upload offline files to fill the 20 slots";
-  albumImage.src = "mesthri_hindi.jpep.webp";
+  albumImage.src = "mesthri_hindi.png";
   albumImage.alt = "Hindi playlist background";
   progressFill.style.width = "0%";
   currentTimeElement.textContent = "0:00";
