@@ -79,7 +79,7 @@
 
       overflow: hidden;
 
-      background: url("mesthri_hindi.jpeg") center center / cover no-repeat, #090706;
+      background: url("mesthri_hindi.jpeg") center 32% / cover no-repeat, #090706;
 
     }
 
@@ -194,7 +194,7 @@
       right: 5%;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
 
       font-family: "DM Mono", monospace;
 
@@ -213,34 +213,45 @@
     .language-switch {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding-left: 13px;
-      border-left: 1px solid rgba(255, 255, 255, 0.28);
+      gap: 8px;
       font-family: "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
       font-size: 12px;
       white-space: nowrap;
     }
 
     .language-switch a {
-      color: rgba(255, 255, 255, 0.76);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid rgba(139, 171, 151, 0.46);
+      border-radius: 999px;
+      background: rgba(8, 15, 12, 0.72);
+      color: rgba(255, 255, 255, 0.9);
       text-decoration: none;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
-      transition: color 0.2s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .language-switch a[aria-current="page"] {
-      color: rgba(255, 198, 137, 0.98);
+      border-color: rgba(217, 150, 82, 0.86);
+      background: rgba(35, 22, 12, 0.84);
+      color: #f3a24c;
     }
 
     .language-switch a:hover,
     .language-switch a:focus-visible {
+      border-color: rgba(255, 198, 137, 0.9);
       color: #fff9f2;
     }
 
     .language-switch a:focus-visible {
       outline: 1px solid currentColor;
-      outline-offset: 4px;
-      border-radius: 2px;
+      outline-offset: 3px;
     }
 
 
@@ -1384,9 +1395,13 @@
       }
 
       .language-switch {
-        gap: 8px;
-        padding-left: 9px;
+        gap: 6px;
         font-size: 10px;
+      }
+
+      .language-switch a {
+        min-height: 30px;
+        padding: 0 10px;
       }
 
 
@@ -1561,84 +1576,26 @@
 
     }
 
-
-
-
-    /* SPOTIFY PLAYLIST */
-    .spotify-player {
-      position: absolute;
-      z-index: 12;
-      left: 50%;
-      bottom: 5%;
-      transform: translateX(-50%);
-      width: min(460px, calc(100vw - 32px));
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px;
-      border: 1px solid rgba(255, 193, 128, 0.20);
-      border-radius: 20px;
-      background: linear-gradient(110deg, rgba(19, 13, 9, 0.94), rgba(38, 24, 13, 0.91));
-      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+    .control:disabled {
+      cursor: not-allowed;
+      opacity: 0.42;
+      box-shadow: none;
     }
 
-    .spotify-embed {
-      width: 100%;
-      min-width: 280px;
-      height: 352px;
-      overflow: hidden;
-      border-radius: 12px;
-      background: #161616;
+    .local-song:disabled {
+      cursor: default;
+      opacity: 0.6;
     }
 
-    .spotify-embed iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      border-radius: 12px;
+    .local-song:disabled:hover {
+      background: rgba(255, 255, 255, 0.045);
+      transform: none;
     }
 
-    .spotify-loading {
-      margin: 0;
-      padding: 20px;
-      color: rgba(255, 240, 220, 0.82);
-      font-size: 13px;
+    .local-song:disabled .local-song-play {
+      opacity: 0.35;
     }
 
-    .spotify-link {
-      align-self: flex-end;
-      padding: 2px 5px 0;
-      color: rgba(255, 225, 190, 0.82);
-      font-family: "DM Mono", monospace;
-      font-size: 11px;
-      text-decoration: none;
-    }
-
-    .spotify-link:hover,
-    .spotify-link:focus-visible {
-      color: #fff9f2;
-      text-decoration: underline;
-    }
-
-    @media (max-width: 650px) {
-      .spotify-player {
-        bottom: max(12px, env(safe-area-inset-bottom));
-        width: calc(100vw - 24px);
-        padding: 8px;
-        border-radius: 16px;
-      }
-
-      .spotify-embed {
-        height: 352px;
-      }
-
-      .spotify-link {
-        font-size: 10px;
-      }
-    }
 
   </style>
 
@@ -1694,20 +1651,69 @@
     </section>
 
 
-    <!-- SPOTIFY PLAYER -->
+    <!-- PLAYER -->
 
-    <section class="spotify-player" aria-label="Hindi songs Spotify playlist">
-      <div class="spotify-embed" aria-label="Spotify playlist player">
-        <div id="spotifyEmbed">
-          <p class="spotify-loading" id="spotifyLoading">Loading Spotify playlist…</p>
+    <section class="player" id="player">
+      <div class="cassette">
+        <div class="cassette-cover">
+          <img
+            id="albumImage"
+            src="mesthri_hindi.jpeg"
+            alt="Hindi playlist artwork"
+          >
+          <div class="cassette-shine"></div>
         </div>
       </div>
-      <a
-        class="spotify-link"
-        href="https://open.spotify.com/playlist/6o1tvoCLypSz84FFiHWyO1"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Open playlist on Spotify ↗</a>
+
+      <div class="song-info">
+        <div class="song-title" id="songTitle">Hindi songs coming soon</div>
+        <div class="artist" id="artistName">Upload audio to fill the 20 slots</div>
+
+        <div class="progress-row">
+          <span class="time" id="currentTime">0:00</span>
+          <div class="progress" id="progress">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="time" id="duration">--:--</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="control" id="shuffleButton" type="button" aria-label="Shuffle off" aria-pressed="false" title="Shuffle off" disabled>
+          <svg class="shuffle-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M3 7H5.5C8.5 7 10 10 12 12C14 14 15.5 17 18.5 17H21M18 14L21 17L18 20M3 17H5.5C8.5 17 10 14 12 12C14 10 15.5 7 18.5 7H21M18 4L21 7L18 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button class="control" id="previousButton" type="button" aria-label="Previous" title="Previous" disabled>
+          <span class="icon-prev" aria-hidden="true"></span>
+        </button>
+
+        <button class="control play" id="playButton" type="button" aria-label="Play" title="Play" disabled>
+          <span class="icon-play" id="playIcon" aria-hidden="true"></span>
+        </button>
+
+        <button class="control" id="nextButton" type="button" aria-label="Next" title="Next" disabled>
+          <span class="icon-next" aria-hidden="true"></span>
+        </button>
+
+        <button class="control" id="playlistButton" type="button" aria-label="Playlist" title="Playlist">
+          <span class="icon-list" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PLAYLIST PANEL -->
+
+    <section class="playlist-panel" id="playlistPanel" aria-label="Hindi song playlist">
+      <div class="playlist-header">
+        <div class="playlist-heading">
+          <span>🎵 हिन्दी प्लेलिस्ट</span>
+          <span class="playlist-total" id="playlistTotalDuration">0/20 songs · 0m</span>
+        </div>
+        <button class="close-playlist" id="closePlaylist" type="button" aria-label="Close playlist">×</button>
+      </div>
+      <div class="playlist-frame"></div>
     </section>
 
 
