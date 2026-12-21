@@ -10,7 +10,7 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>मिस्त्री के गाने 🎶 | Hindi Playlist</title>
+  <title>मिस्त्री के गाने | Hindi Playlist</title>
 
   <link rel="icon" type="image/png" href="favicon.png">
 
@@ -79,8 +79,31 @@
 
       overflow: hidden;
 
-      background: url("mesthri_hindi.jpeg") center 32% / cover no-repeat, #090706;
+      background: #090706;
 
+    }
+
+
+    .scene-backdrop {
+      position: absolute;
+      inset: -24px;
+      z-index: 0;
+      pointer-events: none;
+      background: url("mesthri_hindi.jpeg") center / cover no-repeat;
+      filter: blur(24px) brightness(0.62);
+      transform: scale(1.04);
+    }
+
+
+    .scene-background {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
     }
 
 
@@ -414,8 +437,12 @@
 
       letter-spacing: 0.18em;
 
-      color:
-        rgba(255, 198, 137, 0.82);
+      color: #2f1b0c;
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 235, 205, 0.78);
+      font-weight: 700;
 
       text-transform: uppercase;
 
@@ -1605,6 +1632,9 @@
 
   <main class="scene">
 
+    <div class="scene-backdrop" aria-hidden="true"></div>
+    <img class="scene-background" src="mesthri_hindi.jpeg" alt="" aria-hidden="true">
+
     <!-- TOP TIME -->
 
     <div class="top-right">
@@ -1640,7 +1670,7 @@
 
 
       <h1 class="title" lang="hi">
-        मिस्त्री के गाने 🎶
+        मिस्त्री के गाने
       </h1>
 
 
@@ -1706,7 +1736,7 @@
     <section class="playlist-panel" id="playlistPanel" aria-label="Hindi song playlist">
       <div class="playlist-header">
         <div class="playlist-heading">
-          <span>🎵 हिन्दी प्लेलिस्ट</span>
+          <span>Hindi Playlist</span>
           <span class="playlist-total" id="playlistTotalDuration">0/20 songs · 0m</span>
         </div>
         <button class="close-playlist" id="closePlaylist" type="button" aria-label="Close playlist">×</button>
