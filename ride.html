@@ -240,7 +240,15 @@
     .language-switch {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0;
+      padding: 3px;
+      position: relative;
+      border: 1px solid rgba(139, 171, 151, 0.46);
+      border-radius: 999px;
+      background: rgba(8, 15, 12, 0.72);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       font-family: "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
       font-size: 12px;
       white-space: nowrap;
@@ -251,16 +259,13 @@
       align-items: center;
       justify-content: center;
       min-height: 36px;
-      padding: 0 14px;
-      border: 1px solid rgba(139, 171, 151, 0.46);
+      padding: 0 12px;
+      border: 1px solid transparent;
       border-radius: 999px;
-      background: rgba(8, 15, 12, 0.72);
+      background: transparent;
       color: rgba(255, 255, 255, 0.9);
       text-decoration: none;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
@@ -270,9 +275,121 @@
       color: #f3a24c;
     }
 
+    .playlist-menu {
+      position: relative;
+    }
+
+    .playlist-menu summary {
+      display: inline-flex;
+      width: 36px;
+      min-height: 36px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(139, 171, 151, 0.46);
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      list-style: none;
+      border-color: transparent;
+      margin-left: 4px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .playlist-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .playlist-menu summary::marker {
+      content: "";
+    }
+
+    .playlist-menu summary span {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 19px;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .playlist-menu[open] summary span {
+      transform: rotate(90deg);
+    }
+
+    .playlist-menu.is-current summary,
+    .playlist-menu summary:hover,
+    .playlist-menu summary:focus-visible {
+      border-color: transparent;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff9f2;
+    }
+
+    .playlist-menu.is-current summary {
+      background: rgba(35, 22, 12, 0.84);
+      color: #f3a24c;
+    }
+
+    .playlist-menu summary:focus-visible {
+      outline: 1px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .playlist-menu-options {
+      position: absolute;
+      z-index: 30;
+      top: calc(100% + 8px);
+      right: 0;
+      display: grid;
+      min-width: 156px;
+      gap: 2px;
+      padding: 6px;
+      border: 1px solid rgba(139, 171, 151, 0.46);
+      border-radius: 14px;
+      background: rgba(8, 15, 12, 0.92);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .playlist-menu-options a,
+    .playlist-menu-disabled {
+      display: flex;
+      min-height: 34px;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      text-shadow: none;
+      box-shadow: none;
+    }
+
+    .playlist-menu-options a:hover,
+    .playlist-menu-options a:focus-visible {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff9f2;
+    }
+
+    .playlist-menu-options a[aria-current="page"] {
+      color: #f3a24c;
+    }
+
+    .playlist-menu-disabled {
+      width: 100%;
+      font: inherit;
+      text-align: left;
+      color: rgba(255, 255, 255, 0.45);
+      cursor: not-allowed;
+      opacity: 1;
+    }
+
     .language-switch a:hover,
     .language-switch a:focus-visible {
-      border-color: rgba(255, 198, 137, 0.9);
+      border-color: transparent;
+      background: rgba(255, 255, 255, 0.1);
       color: #fff9f2;
     }
 
@@ -1431,13 +1548,29 @@
       }
 
       .language-switch {
-        gap: 6px;
+        gap: 0;
         font-size: 10px;
       }
 
       .language-switch a {
         min-height: 30px;
-        padding: 0 10px;
+        padding: 0 9px;
+      }
+
+      .playlist-menu summary {
+        width: 30px;
+        min-height: 30px;
+        margin-left: 2px;
+      }
+
+      .playlist-menu-options {
+        min-width: 140px;
+        font-size: 10px;
+      }
+
+      .playlist-menu-options a,
+      .playlist-menu-disabled {
+        min-height: 30px;
       }
 
 
@@ -1656,7 +1789,13 @@
       <nav class="language-switch" aria-label="Choose playlist">
         <a href="index.html" lang="kn" hreflang="kn" title="Kannada playlist">ಕನ್ನಡ</a>
         <a href="hindi.html" lang="hi" hreflang="hi" title="Hindi playlist">हिन्दी</a>
-        <a href="ride.html" lang="en" title="Ride Mix playlist" aria-current="page">Ride Mix</a>
+        <details class="playlist-menu is-current">
+          <summary aria-label="More playlists" title="More playlists"><span aria-hidden="true">→</span></summary>
+          <div class="playlist-menu-options">
+            <a href="ride.html" lang="en" title="Ride Mix playlist" aria-current="page">Ride Mix</a>
+            <button class="playlist-menu-disabled" type="button" disabled>Coming soon</button>
+          </div>
+        </details>
       </nav>
     </div>
 
