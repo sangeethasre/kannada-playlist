@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Ride Mix artwork</title>
+  <desc id="desc">A winding road under a warm sunset, with a music note.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#536849"/>
+      <stop offset="1" stop-color="#16251e"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffd489"/>
+      <stop offset="1" stop-color="#c8753a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="44" fill="url(#sky)"/>
+  <circle cx="416" cy="174" r="82" fill="url(#sun)" opacity=".95"/>
+  <path d="M0 384c118-74 228-83 330-30s184 59 270 6v240H0z" fill="#213329"/>
+  <path d="M245 600c34-104 30-177 74-246 34-52 79-75 131-105 31-18 56-44 79-86-57 13-101 38-133 75-47 54-73 99-124 132-47 31-101 41-164 84v146z" fill="#171918"/>
+  <path d="M307 600c25-89 29-157 74-222 31-45 72-72 120-100" fill="none" stroke="#e7b56a" stroke-width="8" stroke-linecap="round" stroke-dasharray="22 22" opacity=".85"/>
+  <text x="54" y="112" fill="#fff4df" font-family="system-ui,sans-serif" font-size="29" font-weight="700" letter-spacing="7">RIDE MIX</text>
+  <path d="M132 212v-40c0-16 13-29 29-29h16v88c0 20-15 35-35 35s-35-15-35-35c0-18 14-33 32-35" fill="#fff4df" opacity=".9"/>
+</svg>
