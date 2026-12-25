@@ -1408,6 +1408,14 @@
 
     @media (max-width: 650px) {
 
+      .scene-backdrop {
+        background:
+          linear-gradient(180deg, rgba(8, 14, 10, 0.20), rgba(8, 14, 10, 0.76)),
+          url("Bengaluru Scooter Ride Beneath Greenery.png") center / cover no-repeat,
+          radial-gradient(circle at 25% 22%, rgba(223, 173, 91, 0.34), transparent 45%),
+          linear-gradient(135deg, #6f552d 0%, #1e3027 52%, #0b100e 100%);
+      }
+
       .top-right {
 
         top: 18px;
@@ -1632,7 +1640,10 @@
   <main class="scene">
 
     <div class="scene-backdrop" aria-hidden="true"></div>
-    <img class="scene-background" src="Bengaluru Scooter Ride with Loose Waves.png" alt="" aria-hidden="true">
+    <picture aria-hidden="true">
+      <source media="(max-width: 650px)" srcset="Bengaluru Scooter Ride Beneath Greenery.png">
+      <img class="scene-background" src="Bengaluru Scooter Ride with Loose Waves.png" alt="">
+    </picture>
 
     <!-- TOP TIME -->
 
